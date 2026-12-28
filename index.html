@@ -34,20 +34,17 @@ p{margin:0;max-width:62ch}a{color:inherit;text-underline-offset:4px}
 .top{position:sticky;top:0;z-index:20;height:0}
 .top>div{display:flex;justify-content:flex-end;padding:14px max(5vw,16px) 0;pointer-events:none}
 .pill{pointer-events:auto;display:flex;align-items:center;gap:4px;background:#06222e;color:#e4f6fb;border:1px solid #2a6076;border-radius:999px;padding:4px;box-shadow:0 10px 30px -12px rgba(3,21,29,.6)}
-.top nav{display:flex;position:relative}#ind{position:absolute;left:0;top:0;height:100%;width:0;border-radius:999px;background:#1d5468;opacity:0;transition:transform .4s cubic-bezier(.2,.9,.3,1),width .4s cubic-bezier(.2,.9,.3,1),opacity .25s}.top nav a{position:relative}
+.top nav{display:flex}
 .top nav a{padding:0 14px;font-weight:600;text-decoration:none;min-height:44px;display:flex;align-items:center;border-radius:999px}
-.top nav a:hover{text-decoration:underline}
-.say{display:grid;grid-template-columns:1fr 1fr;position:relative;background:#123f51;border-radius:999px}.say::before{content:"";position:absolute;inset:0 50% 0 0;border-radius:999px;background:#e4f6fb;transition:transform .4s cubic-bezier(.2,.9,.3,1)}[data-say=tech] .say::before{transform:translateX(100%)}
-.say button{position:relative;transition:color .3s;font:600 16px/1 Barlow,sans-serif;border:0;background:none;color:#e4f6fb;padding:0 15px;min-height:44px;border-radius:999px;cursor:pointer}
-.say button[aria-pressed=true]{color:#06222e}
-::view-transition-old(root){animation:none}::view-transition-new(root){animation:wipe .75s cubic-bezier(.4,0,.2,1)}
-@keyframes wipe{from{clip-path:circle(0 at var(--wx,80%) var(--wy,40px))}to{clip-path:circle(150vmax at var(--wx,80%) var(--wy,40px))}}
-@media(prefers-reduced-motion:reduce){::view-transition-new(root){animation:none}}
+.top nav a:hover,.top nav a[aria-current]{background:#1d5468}
+.say{display:flex;background:#123f51;border-radius:999px}
+.say button{font:600 16px/1 Barlow,sans-serif;border:0;background:none;color:#e4f6fb;padding:0 15px;min-height:44px;border-radius:999px;cursor:pointer}
+.say button[aria-pressed=true]{background:#e4f6fb;color:#06222e}
 @media(max-width:800px){.top nav{display:none}}
 </style>
 <div id="bar" aria-hidden="true"></div>
 <header class="top"><div><div class="pill">
-  <nav aria-label="Page"><span id="ind" aria-hidden="true"></span><a href="#work">Work</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Page"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
   <div class="say" role="group" aria-label="Choose the wording">
     <button id="sayPlain" aria-pressed="true">Simple</button><button id="sayTech" aria-pressed="false">Technical</button>
   </div>
@@ -162,54 +159,7 @@ body.is3d #flat,body.is3d .in2,body:not(.is3d) .in3{display:none!important}body.
 </div>
 
 <style>
-#about{position:relative;z-index:3;background:#06222e;color:#e4f6fb;border-radius:clamp(26px,4vw,56px) clamp(26px,4vw,56px) 0 0;margin-top:-40px;padding-bottom:clamp(96px,10vw,140px)}
-:root[data-theme=dark] #about{background:#03151d}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #about{background:#03151d}}
-.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin-top:36px}
-.bento>*{background:#0f3342;border-radius:26px;padding:24px;min-height:150px}
-.term{grid-column:span 7;grid-row:span 2;padding:0!important;display:flex;flex-direction:column;background:#020e14!important;border:1px solid #1d5468;overflow:hidden}
-.now{grid-column:span 5;background:#0b5fe0!important;display:flex;flex-direction:column;justify-content:flex-end}
-.now b{font:700 clamp(28px,3.1vw,44px)/1.02 "Chakra Petch","Segoe UI",sans-serif;letter-spacing:-.025em}.now p+b{margin-top:auto;padding-top:34px}.now span{font-weight:600}
-.path{grid-column:span 5;list-style:none;margin:0;display:grid;gap:0;align-content:center}
-.path li{position:relative;padding:0 0 18px 30px;line-height:1.3}.path li:last-child{padding-bottom:0}
-.path li::before{content:"";position:absolute;left:3px;top:5px;width:13px;height:13px;border-radius:50%;background:#2fe08a}
-.path li:not(:last-child)::after{content:"";position:absolute;left:8px;top:21px;bottom:-3px;width:3px;background:linear-gradient(#2fe08a 45%,#1d5468 45%) 0 0/100% 220%;animation:path 3s linear infinite}
-@keyframes path{from{background-position:0 100%}to{background-position:0 0}}
-.path b{display:block;font-weight:700}
-.tick{grid-column:1/-1;min-height:0!important;padding:20px 0!important;overflow:hidden;display:flex;width:100%}
-.tick div{display:flex;flex:none;animation:tick 32s linear infinite}@keyframes tick{to{transform:translateX(-100%)}}
-.tick span{font:700 clamp(26px,3.4vw,44px)/1 "Chakra Petch","Segoe UI",sans-serif;padding-inline:clamp(16px,2vw,28px);letter-spacing:-.02em;white-space:nowrap}.tick span:nth-child(3n+2){color:#8cc8ff}.tick span:nth-child(3n){color:#2fe08a}
-.term,.term input,.term button{font-family:ui-monospace,"Cascadia Code",Consolas,Menlo,monospace}
-.tbar{display:flex;align-items:center;gap:8px;padding:13px 18px;background:#0a2530;font-size:14px}.tbar i{width:11px;height:11px;border-radius:50%;background:#2a6076}.tbar i:first-child{background:#2fe08a}.tbar span{margin-left:6px}
-#log{flex:1 1 0;height:0;min-height:250px;overflow-y:auto;padding:16px 18px 4px;font-size:15px;line-height:1.55;overflow-wrap:anywhere}
-#log p{max-width:none;white-space:pre-wrap}#log .in{color:#2fe08a}#log a{color:#8cc8ff;display:inline-block;padding:2px 0}
-.tin{display:flex;align-items:center;gap:9px;padding:4px 18px;color:#2fe08a}
-.tin input{flex:1;background:none;border:0;color:#fff;font-size:16px;min-height:46px;outline:0;caret-color:#2fe08a}.tin input::placeholder{color:#7fa9b8;opacity:1}.tin:focus-within{background:#071c26}
-.try{display:flex;flex-wrap:wrap;gap:7px;padding:8px 16px 16px}.try button{font-size:15px;min-height:44px;padding:0 15px;border-radius:999px;border:1px solid #2a6076;background:#0f3342;color:#e4f6fb;cursor:pointer;transition:background-color .2s}.try button:hover{background:#0b5fe0}
-@media(max-width:900px){.term,.now,.path{grid-column:1/-1}.now{min-height:170px}}
-/* phone menu */
-.dock{display:none}
-@media(max-width:800px){.dock{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translate(-50%,130%);z-index:25;display:flex;visibility:hidden;background:#06222e;border:1px solid #2a6076;border-radius:999px;padding:4px;box-shadow:0 14px 34px -12px rgba(3,21,29,.8);transition:transform .35s cubic-bezier(.2,.9,.3,1),visibility .35s}
- .dock.show{transform:translate(-50%,0);visibility:visible}
- .dock a{display:flex;align-items:center;min-height:44px;padding:0 clamp(8px,2.6vw,14px);border-radius:999px;color:#e4f6fb;font-weight:600;font-size:15px;text-decoration:none}.dock a[aria-current]{background:#0b5fe0;color:#fff}
- #contact{padding-bottom:78px!important}.kb{padding:12px;gap:9px}.key,#copy{height:44px;--h:15px}#contact .foot{margin-top:10px}#contact .mail{margin-top:12px}}
-</style>
-<section class="band" id="about"><div class="wrap">
-  <h2>At a glance</h2>
-  <div class="bento">
-    <div class="term"><div class="tbar"><i></i><i></i><i></i><span>yash@portfolio</span></div>
-      <div id="log" role="log" aria-label="Terminal output" tabindex="0"><p class="in">$ whoami</p><p><span class="p">Yash Kapadi. I get apps online and keep them running.</span><span class="t">Yash Kapadi, DevOps engineer: AWS, Terraform, Docker, Jenkins.</span></p><p><span class="p">Type a word below, or tap one of the buttons.</span><span class="t">Type help to list the commands.</span></p></div>
-      <form class="tin" id="tin"><label for="cmd" class="vh">Type a command</label><span aria-hidden="true">$</span><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="try: projects"></form>
-      <div class="try"><button type="button">projects</button><button type="button">skills</button><button type="button">cv</button><button type="button">contact</button><button type="button">deploy</button></div></div>
-    <div class="now"><p>Working now</p><b>DevOps Engineer at GTCSYS</b><span>Since May 2026</span></div>
-    <ol class="path"><li><b>Software Developer</b>2022 to 2024</li><li><b>DevOps Intern</b>2025</li><li><b>Jr. DevOps Engineer</b>2025 to 2026</li><li><b>DevOps Engineer</b>2026 to now</li></ol>
-    <div class="tick" role="img" aria-label="Tools: AWS, Terraform, Docker, Jenkins, n8n, Bash, Linux, Python, Java, Spring, ReactJS"><div aria-hidden="true"><span>AWS</span><span>Terraform</span><span>Docker</span><span>Jenkins</span><span>n8n</span><span>Bash</span><span>Linux</span><span>Python</span><span>Java</span><span>Spring</span><span>ReactJS</span></div><div aria-hidden="true"><span>AWS</span><span>Terraform</span><span>Docker</span><span>Jenkins</span><span>n8n</span><span>Bash</span><span>Linux</span><span>Python</span><span>Java</span><span>Spring</span><span>ReactJS</span></div><div aria-hidden="true"><span>AWS</span><span>Terraform</span><span>Docker</span><span>Jenkins</span><span>n8n</span><span>Bash</span><span>Linux</span><span>Python</span><span>Java</span><span>Spring</span><span>ReactJS</span></div></div>
-  </div>
-</div></section>
-<nav class="dock" id="dock" aria-label="Sections"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
-
-<style>
-#work{background:var(--sheet);position:relative;z-index:4;border-radius:clamp(26px,4vw,56px) clamp(26px,4vw,56px) 0 0;margin-top:-40px;padding-bottom:clamp(40px,5vw,72px)}
+#work{background:var(--sheet);position:relative;z-index:3;border-radius:clamp(26px,4vw,56px) clamp(26px,4vw,56px) 0 0;margin-top:-40px;padding-bottom:clamp(40px,5vw,72px)}
 #work .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 clamp(28px,5vw,72px)}
 .side{position:sticky;top:84px;height:calc(100vh - 104px);height:calc(100svh - 104px);max-height:720px;display:flex;flex-direction:column}
 /* the rack: real CSS 3D boxes, turned by the scroll position */
@@ -260,12 +210,11 @@ body.is3d #flat,body.is3d .in2,body:not(.is3d) .in3{display:none!important}body.
 
 <style>
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#projects{position:relative;z-index:5;background:var(--ground);border-radius:clamp(26px,4vw,56px) clamp(26px,4vw,56px) 0 0;margin-top:-40px;padding-bottom:clamp(96px,11vw,150px)}
+#projects{position:relative;z-index:4;background:var(--ground);border-radius:clamp(26px,4vw,56px) clamp(26px,4vw,56px) 0 0;margin-top:-40px;padding-bottom:clamp(96px,11vw,150px)}
 #projects .lead{margin-top:14px;font-size:19px}
 .projs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
 .proj{background:var(--sheet);border-radius:26px;padding:12px 12px 14px;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.9,.3,1),box-shadow .35s}
-.proj{position:relative}.proj::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(340px circle at var(--lx,50%) var(--ly,0%),rgba(11,107,255,.2),transparent 70%)}.proj:hover::after{opacity:1}
-.proj:hover{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-8px);box-shadow:0 34px 60px -34px rgba(3,21,29,.6)}
+.proj:hover{transform:translateY(-8px);box-shadow:0 34px 60px -34px rgba(3,21,29,.6)}
 .proj>*:not(.art){margin-inline:12px}
 .art{height:170px;border-radius:18px;background:#06222e;color:#e4f6fb;display:grid;align-items:center;padding:18px;overflow:hidden}
 .proj h3{font-size:clamp(25px,2.2vw,31px);letter-spacing:-.02em;margin-top:20px}.proj h3+p{margin-top:10px}
@@ -307,7 +256,7 @@ a.proof{min-height:44px;padding-bottom:4px}a.proof span{text-decoration:underlin
 </div></section>
 
 <style>
-#skills{position:relative;z-index:6;border-radius:clamp(26px,4vw,56px) clamp(26px,4vw,56px) 0 0;margin-top:-40px;background:#06222e;color:#e4f6fb;padding-block:clamp(56px,8vw,104px) 0}
+#skills{position:relative;z-index:5;border-radius:clamp(26px,4vw,56px) clamp(26px,4vw,56px) 0 0;margin-top:-40px;background:#06222e;color:#e4f6fb;padding-block:clamp(56px,8vw,104px) 0}
 :root[data-theme=dark] #skills{background:#03151d}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) #skills{background:#03151d}}
 #skills .lead{margin-top:14px;font-size:19px}
@@ -359,7 +308,7 @@ a.proof{min-height:44px;padding-bottom:4px}a.proof span{text-decoration:underlin
 </div></section>
 
 <style>
-#services{position:relative;z-index:7;background:var(--sheet);border-radius:clamp(26px,4vw,56px) clamp(26px,4vw,56px) 0 0;margin-top:-40px;padding-bottom:clamp(96px,11vw,150px)}
+#services{position:relative;z-index:6;background:var(--sheet);border-radius:clamp(26px,4vw,56px) clamp(26px,4vw,56px) 0 0;margin-top:-40px;padding-bottom:clamp(96px,11vw,150px)}
 #services .lead{margin-top:14px;font-size:19px}
 .svcs{list-style:none;margin:36px 0 0;padding:0}
 .svcs li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 40px;align-items:center;padding:26px clamp(0px,2vw,28px);border-top:2px solid var(--ground);border-radius:22px;transition:background-color .3s,color .3s,padding .3s}
@@ -387,7 +336,7 @@ a.proof{min-height:44px;padding-bottom:4px}a.proof span{text-decoration:underlin
 #copy{width:100%;background:#0b5fe0;color:#fff;cursor:pointer;font-size:clamp(20px,2.6vw,26px)}
 #copy:hover{background:#0b6bff}#copy:active{transform:translateZ(5px)}
 .key,#copy{border-radius:8px}.key::before,#copy::before{border-radius:0 0 8px 8px}
-#contact{position:relative;z-index:8;border-radius:clamp(26px,4vw,56px) clamp(26px,4vw,56px) 0 0;margin-top:-40px;background:var(--ground);min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding-top:88px;padding-bottom:24px}
+#contact{position:relative;z-index:7;border-radius:clamp(26px,4vw,56px) clamp(26px,4vw,56px) 0 0;margin-top:-40px;background:var(--ground);min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding-top:88px;padding-bottom:24px}
 #contact .wrap{width:100%;text-align:center;margin-block:auto 0}
 #contact h2{font-size:clamp(44px,min(9.2vw,12.4vh),140px);line-height:.88;letter-spacing:-.045em}
 #contact .mail{display:inline-block;margin-top:clamp(18px,3vh,30px);font-weight:700;font-size:clamp(18px,2.4vw,30px);overflow-wrap:anywhere}
@@ -476,14 +425,10 @@ addEventListener('pointermove',e=>{if(e.pointerType==='mouse')mx=e.clientX/inner
 sec.addEventListener('pointerover',e=>{const c=e.target.closest?.('[data-c]')?.dataset.c;sec.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('up',x.dataset.c===c))});
 sec.addEventListener('pointerleave',()=>sec.querySelectorAll('.up').forEach(x=>x.classList.remove('up')));
 }
-// ---------- project cards lean towards the pointer ----------
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('.proj').forEach(c=>c.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const q=c.getBoundingClientRect(),x=(e.clientX-q.left)/q.width,y=(e.clientY-q.top)/q.height;c.style.setProperty('--lx',x*100+'%');c.style.setProperty('--ly',y*100+'%');c.style.setProperty('--ry',(x-.5)*9+'deg');c.style.setProperty('--rx',(.5-y)*7+'deg')}));
 // ---------- progress line, current menu item, contact keyboard ----------
-{const bar=document.getElementById('bar'),links=[...document.querySelectorAll('.top nav a,.dock a')],ind=document.getElementById('ind'),dock=document.getElementById('dock'),about=document.getElementById('about'),kb=document.getElementById('kb'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let busy=false;
+{const bar=document.getElementById('bar'),links=[...document.querySelectorAll('.top nav a')],kb=document.getElementById('kb'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let busy=false;
 const upd=()=>{busy=false;bar.style.transform=`scaleX(${scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)})`;
   links.forEach(a=>{const b=document.querySelector(a.getAttribute('href')).getBoundingClientRect();b.top<innerHeight*.5&&b.bottom>innerHeight*.5?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});
-  const cur=document.querySelector('.top nav a[aria-current]');ind.style.opacity=cur?1:0;if(cur){ind.style.width=cur.offsetWidth+'px';ind.style.transform=`translateX(${cur.offsetLeft}px)`}
-  dock.classList.toggle('show',about.getBoundingClientRect().top<innerHeight*.35);
   const t=kb.getBoundingClientRect(),k=still?1:Math.min(1,Math.max(0,(innerHeight-t.top)/(t.height+innerHeight*.18)));kb.style.setProperty('--tilt',(62-22*k).toFixed(1)+'deg');[...kb.querySelectorAll('.key')].forEach((x,i)=>x.classList.toggle('hit',k>.25+i*.12))};
 addEventListener('scroll',()=>{if(!busy){busy=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd()}
 // ---------- 3D scroll through the jobs ----------
@@ -511,41 +456,18 @@ const tick=()=>{if(!seen)return;paint();requestAnimationFrame(tick)};
 new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!seen){seen=true;tick()}seen=v},{rootMargin:'20% 0px'}).observe(work);
 const go=(i,extra=0,smoothly)=>scrollTo({top:scrollY+marks[i].getBoundingClientRect().top-(still?90:tops[i])+extra,behavior:smoothly&&!still?'smooth':'instant'});
 units.forEach((u,i)=>u.onclick=()=>go(i,0,true));
-jobScroll={measure,go:(i,x)=>{measure();go(i,x)},where:()=>{const b=work.getBoundingClientRect();if(b.top>innerHeight*.5||b.bottom<innerHeight*.5)return null;let i=0;marks.forEach((m,n)=>{if(m.getBoundingClientRect().top<=innerHeight*.5)i=n});return[i,(still?90:tops[i])-marks[i].getBoundingClientRect().top]}};
+jobScroll={go:(i,x)=>{measure();go(i,x)},where:()=>{const b=work.getBoundingClientRect();if(b.top>innerHeight*.5||b.bottom<innerHeight*.5)return null;let i=0;marks.forEach((m,n)=>{if(m.getBoundingClientRect().top<=innerHeight*.5)i=n});return[i,(still?90:tops[i])-marks[i].getBoundingClientRect().top]}};
 }
 const B=document.body,P=document.getElementById('sayPlain'),T=document.getElementById('sayTech');
 const say=m=>{ // keep the section being read in place while the wording changes
   const inWork=jobScroll?.where();
-  const mid=innerHeight/2,el=[...document.querySelectorAll('.story>section,#about,#projects,#skills,#services,#contact')].find(e=>{const r=e.getBoundingClientRect();return r.top<=mid&&r.bottom>=mid});
+  const mid=innerHeight/2,el=[...document.querySelectorAll('.story>section,#projects,#skills,#services,#contact')].find(e=>{const r=e.getBoundingClientRect();return r.top<=mid&&r.bottom>=mid});
   const y=el?.getBoundingClientRect().top;
   B.dataset.say=m;P.setAttribute('aria-pressed',m==='plain');T.setAttribute('aria-pressed',m==='tech');
-  jobScroll?.measure();
   if(inWork)jobScroll.go(...inWork);else if(el)scrollBy({top:el.getBoundingClientRect().top-y,behavior:'instant'});
   try{localStorage.setItem('say',m)}catch{}
 };
-const swapTo=(m,b)=>{if(B.dataset.say===m)return;const q=b.getBoundingClientRect(),R=document.documentElement.style;R.setProperty('--wx',q.left+q.width/2+'px');R.setProperty('--wy',q.top+q.height/2+'px');
-  if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches)try{const v=document.startViewTransition(()=>say(m));v.ready.catch(()=>{});v.finished.catch(()=>{})}catch{say(m)}else say(m)};
-P.onclick=()=>swapTo('plain',P);T.onclick=()=>swapTo('tech',T);
-// ---------- the terminal ----------
-{const log=document.getElementById('log'),cmd=document.getElementById('cmd'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,past=[];let at=0;
-const line=(t,c)=>{const p=document.createElement('p');p.textContent=t;if(c)p.className=c;log.append(p);return p},link=(t,h)=>{const p=line(''),a=document.createElement('a');a.textContent=t;a.href=h;p.append(a)};
-const goTo=id=>{line('Opening '+id+'.');setTimeout(()=>document.getElementById(id).scrollIntoView({behavior:still?'auto':'smooth'}),350)};
-const does={
- help:()=>{line('about      who I am\nwork       where I have worked\nprojects   code you can open\nskills     tools I use\nservices   freelance work\ncv         read my CV\ncontact    ways to reach me\ndeploy     run the deployment\nsimple     everyday wording\ntechnical  engineer wording\nclear      empty the screen')},
- about:()=>line(B.dataset.say==='tech'?'DevOps engineer at GTCSYS. I started as a software developer (React, Java, Python) and moved into cloud and automation in 2025.':'I started out writing apps. Now I get them online, keep them running and automate the boring parts.'),
- projects:()=>{line('Three public demos:');link('one-click-release-pipeline','https://github.com/yashkapadi12/one-click-release-pipeline');link('terraform-iac-platform','https://github.com/yashkapadi12/terraform-iac-platform');link('observability-stack','https://github.com/yashkapadi12/observability-stack');link('See the project cards','#projects')},
- skills:()=>{line(yard.map(([h,b])=>h+': '+b.map(x=>x[0]).join(', ')).join('\n'));link('See the tools section','#skills')},
- cv:()=>link('Open my CV','cv.html'),
- contact:()=>{link('yashkapadi74909@outlook.com','mailto:yashkapadi74909@outlook.com');link('linkedin.com/in/yashkapadi6','https://www.linkedin.com/in/yashkapadi6/');link('github.com/yashkapadi12','https://github.com/yashkapadi12')},
- deploy:()=>{line('Starting the deployment at the top of the page.');setTimeout(()=>{scrollTo({top:0,behavior:still?'auto':'smooth'});setTimeout(()=>{const g=document.getElementById('go');if(!g.disabled)g.click()},still?100:1600)},450)},
- work:()=>goTo('work'),services:()=>goTo('services'),
- simple:()=>{line('Switched to everyday wording.');swapTo('plain',P)},technical:()=>{line('Switched to engineer wording.');swapTo('tech',T)},
- clear:()=>log.replaceChildren(),whoami:()=>does.about(),ls:()=>does.help()};
-const run=t=>{t=t.trim().toLowerCase();if(!t)return;past.push(t);at=past.length;line('$ '+t,'in');Object.hasOwn(does,t)?does[t]():line('I don’t know “'+t.slice(0,40)+'”. Type help to see what works.');log.scrollTop=log.scrollHeight};
-document.getElementById('tin').onsubmit=e=>{e.preventDefault();run(cmd.value);cmd.value=''};
-cmd.onkeydown=e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();at=Math.min(past.length,Math.max(0,at+(e.key==='ArrowUp'?-1:1)));cmd.value=past[at]||''}};
-document.querySelector('.try').onclick=e=>{if(e.target.tagName==='BUTTON')run(e.target.textContent)};
-}
+P.onclick=()=>say('plain');T.onclick=()=>say('tech');
 try{if(localStorage.getItem('say')==='tech')say('tech')}catch{}
 // the PDF link appears only where the file is really there
 fetch('Yash-Kapadi-CV.pdf',{method:'HEAD'}).then(r=>{if(r.ok&&/pdf/.test(r.headers.get('content-type')||''))document.querySelector('.pdf').hidden=false}).catch(()=>{});
