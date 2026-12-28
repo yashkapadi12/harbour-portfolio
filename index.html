@@ -133,18 +133,52 @@ p{margin:0;max-width:62ch}a{color:inherit;text-underline-offset:4px}
 </div>
 
 <style>
-#work{background:var(--sheet);position:relative}
-.job{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:12px 48px;padding:32px 0;border-top:2px solid var(--line)}
-.job:first-of-type{margin-top:40px}
-.job h3{font-size:clamp(24px,2.5vw,32px)}
-.job .at{font-weight:600;margin-top:6px}.job .at+p{margin-top:2px}
-.job ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
-.job li{max-width:66ch;padding-left:26px;position:relative}
-.job li::before{content:"";position:absolute;left:0;top:.42em;width:14px;height:10px;background:var(--c)}
-@media(max-width:760px){.job{grid-template-columns:minmax(0,1fr);gap:16px}}
+#work{background:var(--sheet);position:relative;padding-bottom:clamp(40px,5vw,72px)}
+#work .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 clamp(28px,5vw,72px)}
+.side{position:sticky;top:84px;height:calc(100vh - 104px);height:calc(100svh - 104px);max-height:720px;display:flex;flex-direction:column}
+/* the rack: real CSS 3D boxes, turned by the scroll position */
+.scene3{flex:1;display:grid;place-items:center;perspective:1100px;min-height:300px}
+.rack3{--W:min(300px,25vw);--D:210px;--U:62px;position:relative;width:var(--W);height:calc(var(--U)*5 + 56px);transform-style:preserve-3d;transform:rotateX(-14deg) rotateY(-30deg)}
+.cu{position:absolute;left:0;width:100%;height:var(--h);transform-style:preserve-3d;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left}
+.cu>i{position:absolute;left:50%;top:50%;background:var(--c)}
+.cu>.f,.cu>.b{width:100%;height:100%;margin:calc(var(--h)/-2) 0 0 -50%;margin-left:calc(var(--W)/-2);transform:translateZ(calc(var(--D)/2))}
+.cu>.b{transform:rotateY(180deg) translateZ(calc(var(--D)/2))}
+.cu>.l,.cu>.r{width:var(--D);height:100%;margin:calc(var(--h)/-2) 0 0 calc(var(--D)/-2);filter:brightness(.72);transform:rotateY(90deg) translateZ(calc(var(--W)/2))}
+.cu>.l{transform:rotateY(-90deg) translateZ(calc(var(--W)/2))}
+.cu>.u,.cu>.d{width:100%;height:var(--D);margin:calc(var(--D)/-2) 0 0 calc(var(--W)/-2);filter:brightness(1.25);transform:rotateX(90deg) translateZ(calc(var(--h)/2))}
+.cu>.d{filter:brightness(.6);transform:rotateX(-90deg) translateZ(calc(var(--h)/2))}
+.slab{--h:16px;--c:#0b5fe0}
+.unit{--h:56px;--c:#123f51;cursor:pointer}
+.unit>.f{display:flex;align-items:center;gap:12px;padding:0 14px;color:#e4f6fb;font-style:normal;border:1px solid #2a6076}
+.unit b{display:block;font:700 16px/1.15 "Chakra Petch","Segoe UI",sans-serif;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.unit small{display:block;font:500 13px/1.2 Barlow,sans-serif;opacity:.85}
+.unit em{width:10px;height:10px;border-radius:50%;background:#2a6076;flex:none}
+.unit.on{--c:#0b5fe0}.unit.on>.f{border-color:#8cc0ff}.unit.on em{background:#2fe08a;box-shadow:0 0 0 4px rgba(47,224,138,.25)}
+.unit:focus-visible{outline:0;box-shadow:none}.unit:focus-visible>.f{outline:3px solid var(--focus)}
+/* the cards: each one pins, then tips back as the next arrives */
+.job{position:sticky;top:var(--top,112px)}
+.gap{height:46vh}.job+.tail{height:26vh}
+.card{background:var(--sheet);border:2px solid var(--line);border-radius:6px;padding:clamp(18px,2.4vw,32px);display:flex;flex-direction:column;min-height:var(--same,0);transform-origin:50% 0;will-change:transform;box-shadow:0 -14px 40px -18px rgba(6,34,46,.35)}
+.card header{display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:space-between;align-items:baseline;padding-bottom:16px;border-bottom:2px solid var(--line)}
+.card h3{font-size:clamp(25px,2.5vw,34px);width:100%}
+.card .at{font-weight:700;font-size:18px}
+.card ul{margin:18px 0 22px;padding:0;list-style:none;display:grid;gap:11px}
+.card li{max-width:66ch;padding-left:30px;position:relative;line-height:1.45}
+.card li::before{content:"";position:absolute;left:0;top:.2em;width:18px;height:18px;border-radius:4px;background:#b9cfd8;transition:background .25s,transform .25s}
+.card li::after{content:"";position:absolute;left:6px;top:calc(.2em + 3px);width:4px;height:8px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.card li.ok::before{background:#128a4c;transform:scale(1.08)}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin:auto 0 0;padding:0}
+.tools span{font-weight:600;font-size:15px;line-height:1;padding:8px 10px;border-radius:3px;background:var(--ground)}
+@media(max-width:900px){
+ #work .wrap{grid-template-columns:minmax(0,1fr)}
+ .side{position:static;height:auto;max-height:none}.scene3{height:330px;flex:none;margin-bottom:24px}
+ .rack3{--W:min(250px,62vw);--D:150px;--U:50px}.unit{--h:45px}
+ .gap{height:30vh}.job+.tail{height:8vh}
+}
+@media(prefers-reduced-motion:reduce){.job{position:static}.gap{height:24px}.job+.tail{height:0}.card{transform:none!important;opacity:1!important}}
 </style>
 <section class="band" id="work"><div class="wrap">
-  <h2>Where I’ve worked</h2>
+  <div class="side"><h2>Where I’ve worked</h2><div class="scene3"><div class="rack3" id="rack3"></div></div></div>
   <div id="jobs"></div>
 </div></section>
 
@@ -206,29 +240,29 @@ p{margin:0;max-width:62ch}a{color:inherit;text-underline-offset:4px}
 <script>
 { // ---------- text content: each line is [plain words, tech words] ----------
 const jobs=[
-['DevOps Engineer','GTCSYS','May 2026 to now','#12a150',[
+['DevOps Engineer','GTCSYS','May 2026 to now',['AWS EC2','Docker','Jenkins'],[
  ['I look after the live servers and check they have room to spare.','Manage and maintain production EC2 instances, monitoring performance and resource utilization to ensure consistent uptime.'],
  ['I pack apps so they run the same for the developer and for the customer.','Containerize applications with Docker to standardize environments across development and production.'],
  ['I keep the release machinery working, and fix it when it jams.','Maintain and troubleshoot Jenkins CI/CD pipelines for reliable, repeatable build and deployment.'],
  ['When a server has trouble, I step in to keep the interruption short.','Monitor server health and respond to infrastructure issues to minimize downtime and support smooth releases.'],
  ['I plan each release with the developers.','Collaborate with development teams to coordinate deployments and resolve environment-related issues.']]],
-['Jr. DevOps Engineer','WebeLight Solutions','December 2025 to February 2026','#0b6bff',[
+['Jr. DevOps Engineer','WebeLight Solutions','December 2025 to February 2026',['Terraform','AWS','Jenkins','n8n','Bash','Docker','Linux'],[
  ['I designed a company’s complete online setup on Amazon’s cloud, from network to database to locks.','Designed and provisioned complete production infrastructure on AWS using Terraform: VPC, EC2, RDS, IAM roles, Route53 and security groups.'],
  ['I wrote it as reusable plans, so the next setup starts from a finished one.','Implemented Infrastructure as Code best practices with reusable Terraform modules and remote state management.'],
  ['I replaced hand-done releases with automatic ones.','Automated deployment workflows with Jenkins CI/CD pipelines, reducing manual effort and improving release consistency.'],
  ['I built small robots that pass on warnings and handle routine office tasks.','Built n8n automation workflows to integrate alerts, notifications and internal operational tasks.'],
  ['I wrote scripts that prepare servers, tidy up, make backups and check health.','Developed Bash scripts for server provisioning, log rotation, backup automation and health monitoring.'],
  ['I kept the live servers healthy and released updates with very little downtime.','Managed Dockerized applications and Linux production servers, supporting deployments with minimal downtime and high availability.']]],
-['DevOps Intern','WebeLight Solutions','June to November 2025','#0b6bff',[
+['DevOps Intern','WebeLight Solutions','June to November 2025',['Jenkins','Terraform','Docker','EC2','S3','ECS','CloudFront','Linux'],[
  ['I helped automate building, testing and releasing apps, which made releases faster.','Developed and maintained Jenkins CI/CD pipelines to automate build, test and deployment, shortening overall deployment time.'],
  ['I learned to build cloud setups from written plans instead of by hand.','Used Terraform to provision and manage AWS resources (EC2, VPC), standardizing environment setup.'],
  ['I packed apps so the practice copy matched the developer’s copy.','Containerized applications with Docker, improving consistency across development and staging servers.'],
  ['I helped run file storage, and the service that brings pages to visitors quickly.','Assisted in configuring and monitoring S3 for storage, ECS for container orchestration and CloudFront for content delivery.'],
  ['I tracked down server problems and tuned their settings.','Applied Linux administration to troubleshoot system issues, monitor performance and manage server configurations.']]],
-['Software Developer','Saltriver Infosystem','April to June 2024','#ffc629',[
+['Software Developer','Saltriver Infosystem','April to June 2024',['Python','Selenium'],[
  ['I wrote programs that test other programs, for an HPCL project, so people had less to check by hand.','Developed and maintained automated test scripts in Python and Selenium for an HPCL project, reducing manual testing effort and improving release stability.'],
  ['I studied usage records to find what was slowing the app down.','Analyzed application performance logs and user metrics to identify bottlenecks and inform development decisions.']]],
-['Software Developer','Esurgent Private Limited','October 2022 to March 2024','#ffc629',[
+['Software Developer','Esurgent Private Limited','October 2022 to March 2024',['ReactJS','Java','Spring','REST APIs'],[
  ['I led the work on the screens of Somico, a client portal, so it was easier to use and quicker to load.','Led front-end development of the Somico client portal in ReactJS, building responsive UI components that improved usability and page load performance.'],
  ['I also built the engine behind those screens, and made it answer faster.','Engineered and optimized RESTful APIs for Somico in Java and Spring, improving response times and reliability.']]]
 ];
@@ -239,15 +273,45 @@ const yard=[
 ['Code and systems',[['Linux','What the servers run on','Ubuntu administration'],['Python','Testing and scripts','Test automation, Selenium'],['Java and Spring','The engine behind an app','REST APIs'],['ReactJS','The screens you click on','Front end']]]
 ];
 const two=(p,t)=>`<span class="p">${p}</span><span class="t">${t}</span>`;
-document.getElementById('jobs').innerHTML=jobs.map(([r,c,d,k,l])=>`<article class="job" style="--c:${k}"><div><h3>${r}</h3><p class="at">${c}</p><p>${d}</p></div><ul>${l.map(x=>`<li>${two(...x)}</li>`).join('')}</ul></article>`).join('');
+document.getElementById('jobs').innerHTML=jobs.map(([r,c,d,k,l],i)=>`${i?'<div class="gap"></div>':''}<i class="mark"></i><article class="job"><div class="card"><header><h3>${r}</h3><p class="at">${c}</p><p>${d}</p></header><ul>${l.map(x=>`<li>${two(...x)}</li>`).join('')}</ul><p class="tools">${k.map(t=>`<span>${t}</span>`).join('')}</p></div></article>`).join('')+'<div class="tail"></div>';
+const faces='<i class="b"></i><i class="l"></i><i class="r"></i><i class="u"></i><i class="d"></i>',years=['2026 to now','2025 to 2026','2025','2024','2022 to 2024'];
+document.getElementById('rack3').innerHTML=`<div class="cu slab" style="top:0">${faces}<i class="f"></i></div>`+jobs.map(([r,c],i)=>`<button class="cu unit" data-i="${i}" style="top:calc(22px + var(--U)*${i})" aria-label="Go to ${r}, ${c}">${faces}<i class="f"><b>${c}<small>${years[i]}</small></b><em></em></i></button>`).join('')+`<div class="cu slab" style="top:calc(24px + var(--U)*5)">${faces}<i class="f"></i></div>`;
 document.getElementById('yard').innerHTML=yard.map(([h,b])=>`<div class="pile"><h3>${h}</h3><div class="rack">${b.map(([n,p,t],i)=>`<div class="box" style="--d:-${(i*.7+n.length*.3).toFixed(1)}s"><b>${n}</b><span class="p">${p}</span><span class="t">${t}</span></div>`).join('')}</div></div>`).join('');
 
+// ---------- 3D scroll through the jobs ----------
+let jobScroll=null;
+{const work=document.getElementById('work'),rack=document.getElementById('rack3'),J=[...work.querySelectorAll('.job')],K=J.map(j=>j.firstElementChild),marks=[...work.querySelectorAll('.mark')],units=[...rack.querySelectorAll('.unit')],lis=K.map(c=>[...c.querySelectorAll('li')]);
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,lim=x=>Math.min(1,Math.max(0,x)),smooth=t=>t*t*(3-2*t);
+let tops=[],wideW=true,turn=0,seen=false,last='';
+const measure=()=>{wideW=innerWidth>900;const box=document.getElementById('jobs');box.style.setProperty('--same','0px');const hs=K.map(c=>c.offsetHeight),most=Math.max(...hs);if(wideW&&!still)box.style.setProperty('--same',most+'px');
+  // a card taller than the window pins by its lower edge, so all of it can be read
+  tops=hs.map(h=>{const H=wideW?most:h,base=wideW?116:72;return Math.min(base,innerHeight-H-20)});J.forEach((j,i)=>j.style.setProperty('--top',tops[i]+'px'));last=''};
+const paint=()=>{const y=marks.map(m=>m.getBoundingClientRect().top),key=y.join()+innerHeight;
+  const enter=y.map((v,i)=>lim((innerHeight-v)/(innerHeight-tops[i])));
+  let at=0;for(let i=1;i<J.length;i++)at+=enter[i];
+  const first=rack.getBoundingClientRect(),near=lim((innerHeight-first.top)/(innerHeight+first.height)),want=wideW?-36+72*(at/(J.length-1)):-40+80*near;
+  turn+=(want-turn)*(still?1:.14);rack.style.transform=`rotateX(-14deg) rotateY(${turn.toFixed(2)}deg)`;
+  units.forEach((u,i)=>{const o=wideW?smooth(lim(1.25-Math.abs(at-i)*1.25)):i===Math.min(4,Math.floor(near*5.2))?.8:0;u.o=(u.o||0)+(o-(u.o||0))*(still?1:.18);u.style.transform=`translateZ(${(u.o*76).toFixed(1)}px)`;u.classList.toggle('on',o>.5)});
+  if(key===last)return;last=key;
+  K.forEach((c,i)=>{const read=lim((innerHeight*.72-y[i])/(innerHeight*.72-tops[i]+110));lis[i].forEach((l,n)=>l.classList.toggle('ok',still||read>=(n+.6)/lis[i].length));if(still)return;
+    let deep=0;for(let n=i+1;n<J.length;n++)deep+=enter[n];const cover=enter[i+1]||0,come=1-smooth(lim((enter[i]-.05)/.95));
+    c.style.transform=`perspective(1300px) translate3d(0,${(-11*deep).toFixed(1)}px,${(-46*deep).toFixed(1)}px) rotateX(${(i?-16*come:0)+7*Math.sin(cover*Math.PI)}deg)`;
+    c.style.opacity=wideW?1:1-smooth(lim((cover-.45)/.5));
+    for(const e of c.children)e.style.opacity=wideW?1-smooth(lim((cover-.55)/.4)):''})};
+measure();new ResizeObserver(()=>{measure();paint()}).observe(work);addEventListener('resize',measure);document.fonts?.ready.then(measure);
+const tick=()=>{if(!seen)return;paint();requestAnimationFrame(tick)};
+new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!seen){seen=true;tick()}seen=v},{rootMargin:'20% 0px'}).observe(work);
+const go=(i,extra=0,smoothly)=>scrollTo({top:scrollY+marks[i].getBoundingClientRect().top-(still?90:tops[i])+extra,behavior:smoothly&&!still?'smooth':'instant'});
+units.forEach((u,i)=>u.onclick=()=>go(i,0,true));
+jobScroll={go:(i,x)=>{measure();go(i,x)},where:()=>{const b=work.getBoundingClientRect();if(b.top>innerHeight*.5||b.bottom<innerHeight*.5)return null;let i=0;marks.forEach((m,n)=>{if(m.getBoundingClientRect().top<=innerHeight*.5)i=n});return[i,(still?90:tops[i])-marks[i].getBoundingClientRect().top]}};
+}
 const B=document.body,P=document.getElementById('sayPlain'),T=document.getElementById('sayTech');
 const say=m=>{ // keep the section being read in place while the wording changes
-  const mid=innerHeight/2,el=[...document.querySelectorAll('.story>section,.job,#skills,#contact')].find(e=>{const r=e.getBoundingClientRect();return r.top<=mid&&r.bottom>=mid});
+  const inWork=jobScroll?.where();
+  const mid=innerHeight/2,el=[...document.querySelectorAll('.story>section,#skills,#contact')].find(e=>{const r=e.getBoundingClientRect();return r.top<=mid&&r.bottom>=mid});
   const y=el?.getBoundingClientRect().top;
   B.dataset.say=m;P.setAttribute('aria-pressed',m==='plain');T.setAttribute('aria-pressed',m==='tech');
-  if(el)scrollBy({top:el.getBoundingClientRect().top-y,behavior:'instant'});
+  if(inWork)jobScroll.go(...inWork);else if(el)scrollBy({top:el.getBoundingClientRect().top-y,behavior:'instant'});
   try{localStorage.setItem('say',m)}catch{}
 };
 P.onclick=()=>say('plain');T.onclick=()=>say('tech');
