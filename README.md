@@ -2,8 +2,8 @@
 
 One app's journey, told in two animated 3D worlds. The button at the top switches between them:
 
-- **Plain words:** a small smiling app travels round a turntable with a giant phone. It is built from blocks, boxed, checked, given a home and used by people.
-- **Tech words:** the same journey as a DevOps pipeline, with a Docker build, Jenkins gates, cloud server racks and a monitoring wall.
+- **Simple:** a small smiling app travels round a turntable with a giant phone. It is built from blocks, boxed, checked, given a home and used by people.
+- **Technical:** the same journey as a DevOps pipeline, with a Docker build, Jenkins gates, cloud server racks and a monitoring wall.
 
 ## Run it
 
