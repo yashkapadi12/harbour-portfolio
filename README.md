@@ -7,11 +7,17 @@ One app's journey, told in two animated 3D worlds. The button at the top switche
 
 ## Run it
 
-Open `index.html` in a browser. There is no build step. It needs an internet connection to load Three.js and the fonts.
+Serve the folder with any static server, for example `python3 -m http.server`, and open the address it prints. There is no build step.
 
-## Edit it
+## 2D and 3D
 
-Everything is in `index.html`. Work history and skills are the `jobs` and `yard` lists in the first script; each line holds the plain and the technical wording.
+The first screen starts as an animated SVG diagram. The Three.js view replaces it only after it has drawn a frame, and the diagram comes back if WebGL is missing, blocked or lost. Add `?view=2d` to the address to see the diagram on any device.
+
+## Files
+
+- `index.html`: the whole site. Work history and tools are the `jobs` and `yard` lists; each line holds the plain and the technical wording.
+- `cv.html` and `Yash-Kapadi-CV.pdf`: the CV. After editing `cv.html`, print it to PDF again.
+- `three.min.js`: Three.js r128 (MIT licence), served from this site.
 
 ## Deploy
 
