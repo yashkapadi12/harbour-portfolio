@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Yash Kapadi portfolio</title>
 <meta name="description" content="Yash Kapadi, DevOps engineer. Follow one app through an animated 3D DevOps pipeline, from a laptop to live servers.">
-<meta name="claude:search" content="Personal portfolio website of a DevOps engineer, told as an animated 3D model of a software delivery pipeline. Visitors scroll to follow one app from a laptop, through a container build, pipeline checks and cloud server racks, to a monitoring wall, and can switch every description between everyday and engineer wording. Ice blue and deep ink. Also a resume site or CV page with work history, skills and contact.">
+<meta name="claude:search" content="Personal portfolio website of a DevOps engineer with two animated 3D worlds. In everyday wording, a small smiling app travels round a turntable with a giant phone; in engineer wording, the same journey is a DevOps pipeline with containers, gates, server racks and monitoring. Visitors scroll to follow it and switch worlds with one button. Ice blue and deep ink. Also a resume site or CV page with work history, skills and contact.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Chakra+Petch:wght@600;700&display=swap">
@@ -61,6 +61,7 @@ p{margin:0;max-width:62ch}a{color:inherit;text-underline-offset:4px}
 .hero>div{width:min(29vw,420px)}
 .hero h1{font-size:clamp(56px,7.2vw,104px);line-height:.92;letter-spacing:-.02em}
 .hero p{font-size:clamp(18px,1.7vw,22px);line-height:1.4;margin-top:20px;font-weight:500}
+.pin[hidden]{display:none}
 .hero .who{font-size:17px;font-weight:400}
 .go{font:700 18px/1 Barlow,sans-serif;background:var(--go);color:#fff;border:0;border-radius:4px;padding:0 22px;min-height:52px;margin-top:24px;cursor:pointer;box-shadow:0 5px 0 #073b8c}
 .go:hover{filter:brightness(1.08)}.go:active{transform:translateY(4px);box-shadow:0 1px 0 #073b8c}
@@ -84,49 +85,49 @@ p{margin:0;max-width:62ch}a{color:inherit;text-underline-offset:4px}
 </style>
 <main>
 <div class="journey" id="journey">
-  <div class="stage away" id="stage"><canvas id="c" role="img" aria-label="A 3D model of a software pipeline: a laptop, a container build machine, build, test and deploy gates, server racks under a cloud, and a wall of monitoring screens"></canvas></div>
+  <div class="stage away" id="stage"><canvas id="c" role="img" aria-label="An animated 3D model of an app’s journey. In plain words it is a turntable with a giant phone and a small smiling app; in tech words it is a DevOps pipeline"></canvas></div>
   <div class="story">
     <section class="hero" data-stop="0"><div>
       <h1>Yash<br> Kapadi</h1>
       <p><span class="p">I get apps from a developer’s laptop to your screen, and I keep them running once they’re there.</span><span class="t">DevOps engineer working with AWS, Terraform, Docker and Jenkins, with a background in software development.</span></p>
       <p class="who">This is my job in miniature. I’m the one in the yellow hoodie.</p>
-      <button class="go" id="go">Deploy an app</button>
+      <button class="go" id="go"><span class="p">Follow an app</span><span class="t">Deploy an app</span></button>
       <p id="status" aria-live="polite"></p>
     </div></section>
 
     <section data-stop="1" id="desk"><article class="sheet">
-      <h2>Every app starts at a desk</h2>
+      <h2><span class="p">Every app starts as small pieces</span><span class="t">Every app starts at a desk</span></h2>
       <p class="p">Somebody has to write it. In my first jobs that was me: I built the screens people click on and the engine behind them, then wrote programs that test other programs. So I know what developers need.</p>
       <p class="t">I wrote software before I ran it: ReactJS front end and Java and Spring REST APIs for the Somico client portal, then Python and Selenium test automation on an HPCL project.</p>
-      <dl><dt>In the model</dt><dd>The laptop</dd><dt>In real life</dt><dd>React, Java, Python</dd></dl>
+      <dl><dt>In the model</dt><dd><span class="p">Building blocks</span><span class="t">The laptop</span></dd><dt>In real life</dt><dd><span class="p">Writing the code</span><span class="t">React, Java, Python</span></dd></dl>
     </article></section>
 
     <section data-stop="2" id="pack"><article class="sheet">
-      <h2>Then it goes in a container</h2>
+      <h2><span class="p">Then it goes in a box</span><span class="t">Then it goes in a container</span></h2>
       <p class="p">An app that works on one computer can break on the next. I pack it together with everything it needs, so it behaves the same wherever it is opened.</p>
       <p class="t">I containerize applications with Docker so development, staging and production run in the same environment, and I support those containers in production.</p>
-      <dl><dt>In the model</dt><dd>The build machine</dd><dt>In real life</dt><dd>Docker</dd></dl>
+      <dl><dt>In the model</dt><dd><span class="p">The box</span><span class="t">The build machine</span></dd><dt>In real life</dt><dd><span class="p">A tool called Docker</span><span class="t">Docker</span></dd></dl>
     </article></section>
 
     <section data-stop="3" id="move"><article class="sheet">
-      <h2>A pipeline checks it, every time</h2>
+      <h2><span class="p">It gets checked, every time</span><span class="t">A pipeline checks it, every time</span></h2>
       <p class="p">Releasing updates by hand is slow, and tired people make mistakes. I set up a line of automatic checks that builds each new version, tests it and puts it live in the same way every time.</p>
       <p class="t">I build, maintain and troubleshoot Jenkins CI/CD pipelines that automate build, test and deployment, which cuts manual effort and makes releases consistent.</p>
-      <dl><dt>In the model</dt><dd>The three gates</dd><dt>In real life</dt><dd>Jenkins CI/CD</dd></dl>
+      <dl><dt>In the model</dt><dd><span class="p">The checklist</span><span class="t">The three gates</span></dd><dt>In real life</dt><dd><span class="p">A tool called Jenkins</span><span class="t">Jenkins CI/CD</span></dd></dl>
     </article></section>
 
     <section data-stop="4" id="ground"><article class="sheet">
-      <h2>The servers are built from code</h2>
+      <h2><span class="p">Its home builds itself from a plan</span><span class="t">The servers are built from code</span></h2>
       <p class="p">Apps live on computers rented from Amazon. I don’t set those up by clicking around. I write one exact plan, and the servers, network, locks and storage all build themselves from it.</p>
       <p class="t">I designed and provisioned complete production infrastructure on AWS with Terraform: VPC, EC2, RDS, IAM roles, Route53 and security groups, using reusable modules and remote state.</p>
-      <dl><dt>In the model</dt><dd>The server racks</dd><dt>In real life</dt><dd>AWS and Terraform</dd></dl>
+      <dl><dt>In the model</dt><dd><span class="p">The house</span><span class="t">The server racks</span></dd><dt>In real life</dt><dd><span class="p">Amazon’s cloud, set up with Terraform</span><span class="t">AWS and Terraform</span></dd></dl>
     </article></section>
 
     <section data-stop="5" id="watch"><article class="sheet">
       <h2>And then I keep it running</h2>
       <p class="p">People are using the app now, so it can’t go down. I watch the computers it runs on and step in when something goes wrong. Small robots carry the warnings and make the backup copies.</p>
       <p class="t">I monitor and troubleshoot Linux and EC2 production servers. Bash scripts handle provisioning, log rotation, backups and health checks, and n8n workflows route alerts and notifications.</p>
-      <dl><dt>In the model</dt><dd>Screens and robots</dd><dt>In real life</dt><dd>Monitoring, Bash, n8n</dd></dl>
+      <dl><dt>In the model</dt><dd><span class="p">The globe and heartbeat</span><span class="t">Screens and robots</span></dd><dt>In real life</dt><dd><span class="p">Watching, alerts, backups</span><span class="t">Monitoring, Bash, n8n</span></dd></dl>
     </article></section>
   </div>
 </div>
@@ -274,10 +275,11 @@ const V=(x,y,z)=>new THREE.Vector3(x,y,z),lerp=(a,b,t)=>a+(b-a)*t,clamp=(x,a=0,b
 const C={ink:0x0b3040,yel:0xffc629,blue:0x0b6bff,green:0x18b866,white:0xffffff,floor:0xf4fbfd,steel:0xb9cfd8,mid:0x5f8696,skin:0xb9734a};
 const mats={},M=(k,o)=>{const id=k+JSON.stringify(o||'');return mats[id]||(mats[id]=o?.flatShading?new THREE.MeshPhongMaterial({color:C[k]??k,shininess:0,specular:0,...o}):new THREE.MeshLambertMaterial({color:C[k]??k,...o}))};
 const lit=new THREE.MeshBasicMaterial({color:0xffe9a0});
-const add=(g,m,x,y,z,p=scene,sh=true)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=sh;o.receiveShadow=true;p.add(o);return o};
+const worldT=new THREE.Group(),worldP=new THREE.Group();scene.add(worldT,worldP);let into=worldT; // tech world, plain world, and the one being built
+const add=(g,m,x,y,z,p=into,sh=true)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=sh;o.receiveShadow=true;p.add(o);return o};
 const box=(w,h,d,m,x,y,z,p,sh)=>add(new THREE.BoxGeometry(w,h,d),m,x,y,z,p,sh);
 const cyl=(a,b,h,n,m,x,y,z,p,sh)=>add(new THREE.CylinderGeometry(a,b,h,n),m,x,y,z,p,sh);
-const group=(x=0,y=0,z=0,p=scene)=>{const g=new THREE.Group();g.position.set(x,y,z);p.add(g);return g};
+const group=(x=0,y=0,z=0,p=into)=>{const g=new THREE.Group();g.position.set(x,y,z);p.add(g);return g};
 const tex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.anisotropy=4;return t};
 
 // light
@@ -289,7 +291,7 @@ Object.assign(sun.shadow.camera,{left:-21,right:21,top:21,bottom:-21,near:5,far:
 const slab=(w,d,h,r,m,x,y,z)=>{const s=new THREE.Shape(),a=w/2,b=d/2;s.moveTo(-a+r,-b);s.lineTo(a-r,-b);s.quadraticCurveTo(a,-b,a,-b+r);s.lineTo(a,b-r);s.quadraticCurveTo(a,b,a-r,b);s.lineTo(-a+r,b);s.quadraticCurveTo(-a,b,-a,b-r);s.lineTo(-a,-b+r);s.quadraticCurveTo(-a,-b,-a+r,-b);const g=new THREE.ExtrudeGeometry(s,{depth:h,bevelEnabled:false});g.rotateX(-Math.PI/2);return add(g,m,x,y,z)};
 slab(28.6,11.6,1,1.2,M('ink'),1.4,-1.25,0);slab(28,11,.25,1,M('floor'),1.4,-.25,0);
 {const g=[];for(let x=-12;x<=15;x+=1.5)g.push(x,.012,-5.3,x,.012,5.3);for(let z=-4.5;z<=4.5;z+=1.5)g.push(-12.4,.012,z,15.2,.012,z);
-const b=new THREE.BufferGeometry().setAttribute('position',new THREE.BufferAttribute(new Float32Array(g),3));scene.add(new THREE.LineSegments(b,new THREE.LineBasicMaterial({color:0x9cc3d1,transparent:true,opacity:.55})))}
+const b=new THREE.BufferGeometry().setAttribute('position',new THREE.BufferAttribute(new Float32Array(g),3));into.add(new THREE.LineSegments(b,new THREE.LineBasicMaterial({color:0x9cc3d1,transparent:true,opacity:.55})))}
 
 // desk with a laptop and a second screen
 const code=tex(512,320,(g,w,h)=>{g.fillStyle='#06222e';g.fillRect(0,0,w,h);const k=['#ffc629','#e4f6fb','#2fe08a','#5fa8ff'];let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;for(let y=0;y<9;y++){let x=30+[0,1,2,2,1,2,1,1,0][y]*34;for(let i=0;i<1+r()*3;i++){const l=40+r()*110;g.fillStyle=k[(r()*4)|0];g.fillRect(x,26+y*31,l,13);x+=l+14;if(x>400)break}}});
@@ -328,23 +330,23 @@ const gates=[['Build',-2.4,2.5],['Test',.1,2.8],['Deploy',2.6,3.4]].map(([t,x,p]
 
 // server racks standing on a plan
 const plan=tex(512,512,(g,w)=>{g.fillStyle='#0b5fe0';g.fillRect(0,0,w,w);g.strokeStyle='rgba(255,255,255,.4)';g.lineWidth=2;for(let i=0;i<=16;i++){g.beginPath();g.moveTo(i*32,0);g.lineTo(i*32,w);g.moveTo(0,i*32);g.lineTo(w,i*32);g.stroke()}g.strokeStyle='#fff';g.lineWidth=7;g.strokeRect(14,14,w-28,w-28)});
-{const m=new THREE.Mesh(new THREE.PlaneGeometry(6.4,6),new THREE.MeshLambertMaterial({map:plan}));m.rotation.x=-Math.PI/2;m.position.set(6.2,.03,-2);m.receiveShadow=true;scene.add(m)}
+{const m=new THREE.Mesh(new THREE.PlaneGeometry(6.4,6),new THREE.MeshLambertMaterial({map:plan}));m.rotation.x=-Math.PI/2;m.position.set(6.2,.03,-2);m.receiveShadow=true;into.add(m)}
 const rackT=(seed,on)=>tex(160,320,(g,w,h)=>{g.fillStyle='#0b3040';g.fillRect(0,0,w,h);let s=seed;const r=()=>(s=s*16807%2147483647)/2147483647;for(let y=0;y<10;y++){const Y=10+y*30.5;g.fillStyle='#1d5468';g.fillRect(10,Y,w-20,24);g.fillStyle='#0b3040';for(let x=0;x<7;x++)g.fillRect(64+x*11,Y+6,6,12);for(let x=0;x<3;x++){const q=r();g.fillStyle=!on?'#2a6076':q<.62?'#2fe08a':q<.8?'#ffc629':q<.9?'#5fb0ff':'#2a6076';g.fillRect(18+x*13,Y+8,8,8)}}});
 const side=M('ink');
 const towers=[[3.9,-3.6,3.6],[5.4,-3.6,4.4],[6.9,-3.6,4.4],[8.4,-3.6,3.6],[4.6,-1.1,2.6],[7.8,-1.1,2.6]].map(([x,z,h],i)=>{
   const g=group(x,0,z),w=1.3,d=1.3,off=rackT(11+i*7,false),on=[rackT(11+i*7,true),rackT(97+i*13,true),rackT(41+i*5,true)],m=new THREE.MeshLambertMaterial({map:off});
   add(new THREE.BoxGeometry(w,h,d),[side,side,side,side,m,side],0,h/2,0,g);box(w+.08,.12,d+.08,M('blue'),0,h+.06,0,g);
-  const e=new THREE.BoxGeometry(w,h,d),l=new THREE.LineSegments(new THREE.EdgesGeometry(e),new THREE.LineBasicMaterial({color:0x0b6bff}));l.position.set(x,h/2,z);scene.add(l);
+  const e=new THREE.BoxGeometry(w,h,d),l=new THREE.LineSegments(new THREE.EdgesGeometry(e),new THREE.LineBasicMaterial({color:0x0b6bff}));l.position.set(x,h/2,z);into.add(l);
   return{g,m,off,on,l,i,h}});
 const pad=group(6.6,0,2.7);cyl(1.45,1.55,.3,28,M('ink'),0,.15,0,pad);const ringM=new THREE.MeshBasicMaterial({color:0x1fd67a}),ring=new THREE.Mesh(new THREE.TorusGeometry(1.25,.06,8,40),ringM);ring.rotation.x=Math.PI/2;ring.position.y=.33;pad.add(ring);
 
 // the cloud, with data moving between it and the racks
 const cloud=group(6.2,8,-3);[[0,0,0,1.15],[1.2,-.2,.1,.85],[-1.2,-.25,.1,.8],[.5,.5,-.2,.8],[2.1,-.4,0,.5],[-2,-.45,0,.45]].forEach(([x,y,z,r])=>add(new THREE.IcosahedronGeometry(r,1),M('white',{flatShading:true}),x,y,z,cloud));
 const bitG=new THREE.BoxGeometry(.16,.28,.16),bitM=[0x0b6bff,0x18b866,0xffc629].map(c=>new THREE.MeshBasicMaterial({color:c}));
-const bits=Array.from({length:16},(_,i)=>{const m=new THREE.Mesh(bitG,bitM[i%3]);scene.add(m);return{m,x:4+(i%4)*1.5,z:-3.2-(i%2)*.7,o:i*.37%1,up:i%2?1:-1}});
+const bits=Array.from({length:16},(_,i)=>{const m=new THREE.Mesh(bitG,bitM[i%3]);into.add(m);return{m,x:4+(i%4)*1.5,z:-3.2-(i%2)*.7,o:i*.37%1,up:i%2?1:-1}});
 
 // network cables with packets running along them
-const cable=pts=>{const c=new THREE.CatmullRomCurve3(pts.map(p=>V(...p)),false,'catmullrom',.1);const t=new THREE.Mesh(new THREE.TubeGeometry(c,60,.05,6),M('blue'));scene.add(t);const b=[0,.33,.66].map(o=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.13,10,8),bitM[1]);scene.add(m);return{m,o}});return{c,b}};
+const cable=pts=>{const c=new THREE.CatmullRomCurve3(pts.map(p=>V(...p)),false,'catmullrom',.1);const t=new THREE.Mesh(new THREE.TubeGeometry(c,60,.05,6),M('blue'));into.add(t);const b=[0,.33,.66].map(o=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.13,10,8),bitM[1]);into.add(m);return{m,o}});return{c,b}};
 const cables=[cable([[8.2,.06,2.7],[9.6,.06,2.7],[10,.06,1.6],[10,.06,-.4],[10.8,.06,-1.6]]),cable([[6.6,.06,1.1],[6.2,.06,.4],[6.2,.06,-2.4]])];
 
 // monitoring wall: moving charts, no made-up figures
@@ -363,7 +365,7 @@ box(3.6,.16,1.1,M('blue'),.6,1,2.1,O);for(const x of[-1,2.2])box(.16,.95,.9,M('i
 // phones and browser windows: the people using the app
 const ui=(w,h,c)=>tex(w,h,(g)=>{g.fillStyle='#fff';g.fillRect(0,0,w,h);g.fillStyle=c;g.fillRect(0,0,w,h*.2);g.fillStyle='#d9f0f7';g.fillRect(w*.1,h*.28,w*.8,h*.26);g.fillStyle='#9cc3d1';g.fillRect(w*.1,h*.62,w*.8,h*.05);g.fillRect(w*.1,h*.72,w*.55,h*.05);g.fillStyle=c;g.fillRect(w*.1,h*.83,w*.35,h*.09)});
 const users=[[2.6,7.6,.75,1.45,'#0b6bff'],[4.9,8.6,1.9,1.3,'#18b866'],[7.4,7.7,.75,1.45,'#ffc629'],[9.7,8.7,.75,1.45,'#0b6bff'],[12,7.5,1.9,1.3,'#18b866']].map(([x,z,w,h,c],i)=>{const g=group(x,0,z);g.rotation.y=.18-.06*i;box(w+.16,h+.16,.12,M('ink'),0,0,0,g);screen(w,h,ui(w*140|0,h*140|0,c),0,0,.07,g);
-  const cv=new THREE.QuadraticBezierCurve3(V(6.6,1,2.7),V((x+6.6)/2,3.6,5.6),V(x,.5,z));const dots=[0,.5].map(o=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.09,8,6),bitM[i%2]);scene.add(m);return{m,o}});return{g,x,z,i,cv,dots}});
+  const cv=new THREE.QuadraticBezierCurve3(V(6.6,1,2.7),V((x+6.6)/2,3.6,5.6),V(x,.5,z));const dots=[0,.5].map(o=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.09,8,6),bitM[i%2]);into.add(m);return{m,o}});return{g,x,z,i,cv,dots}});
 
 // little robots that carry alerts
 const drones=[0,1].map(i=>{const g=group();box(.62,.46,.5,M('white'),0,0,0,g);box(.46,.2,.04,M('ink'),0,.04,.26,g,false);for(const x of[-.11,.11])box(.08,.08,.03,bitM[1],x,.04,.29,g,false);box(.04,.24,.04,M('ink'),0,.34,0,g,false);box(.5,.34,.05,M('yel'),0,-.44,.05,g);const p=[-.45,.45].map(x=>box(.5,.03,.1,M('blue'),x,.28,0,g,false));return{g,p,i}});
@@ -383,8 +385,104 @@ const crate=group();box(1.8,1,1,new THREE.MeshLambertMaterial({map:ribs}),0,.5,0
 const path=[[1,-9.4,1.24,-1.2],[1.2,-9.3,2,-.6],[1.35,-9.2,.52,.1],[1.65,-9.2,.52,2.7],[2,-5.6,.52,2.7],[2.12,-5.6,.52,2.7],[2.5,-2.4,.52,2.7],[2.95,1.35,.52,2.7],[3.08,1.35,.52,2.7],[3.4,2.6,.52,2.7],[3.55,4.3,.52,2.7],[3.65,5.6,1.5,2.7],[3.8,6.6,.8,2.7],[9,6.6,.8,2.7]];
 const at=p=>{let i=0;while(i<path.length-2&&p>path[i+1][0])i++;const a=path[i],b=path[i+1],k=clamp((p-a[0])/(b[0]-a[0])),t=i>4&&i<11?k:ease(k);return V(lerp(a[1],b[1],t),lerp(a[2],b[2],t),lerp(a[3],b[3],t))};
 
+// ---------- plain-words world: a turntable around a giant phone ----------
+into=worldP;
+const STEP=Math.PI*2/5,polar=(a,x,y,z)=>{const q=(a-1)*STEP;return V(x*Math.cos(q)+z*Math.sin(q),y,-x*Math.sin(q)+z*Math.cos(q))};
+const spot=i=>{const g=group();g.rotation.y=(i-1)*STEP;return g};
+cyl(9.4,9.4,.5,72,M('floor'),0,-.25,0);cyl(9.5,9,.8,72,M('blue'),0,-.9,0);
+for(let i=1;i<=5;i++){const g=spot(i),m=new THREE.Mesh(new THREE.CircleGeometry(2.9,40),M([0,0xffe28a,0xbfe0ff,0xb9f0d2,0xcfe3ff,0xffe28a][i]));m.rotation.x=-Math.PI/2;m.position.set(0,.015,6.1);m.receiveShadow=true;g.add(m);for(const q of[-.5,0,.5]){const d=polar(1.5+q*.25,0,.05,7.6),o=cyl(.13,.13,.05,12,M('blue'),d.x,.03,d.z,g,false)}}
+const round=(w,h,d,rad,m,p)=>{const q=new THREE.Shape(),a=w/2,b=h/2;q.moveTo(-a+rad,-b);q.lineTo(a-rad,-b);q.quadraticCurveTo(a,-b,a,-b+rad);q.lineTo(a,b-rad);q.quadraticCurveTo(a,b,a-rad,b);q.lineTo(-a+rad,b);q.quadraticCurveTo(-a,b,-a,b-rad);q.lineTo(-a,-b+rad);q.quadraticCurveTo(-a,-b,-a+rad,-b);const g=new THREE.ExtrudeGeometry(q,{depth:d,bevelEnabled:true,bevelSize:.05,bevelThickness:.05,bevelSegments:2,curveSegments:8});g.translate(0,0,-d/2);return add(g,m,0,0,0,p)};
+
+// the giant phone always faces the visitor and says what is happening
+const phone=group(0,4.3,0);round(4.5,7.8,.4,.6,M('ink'),phone);
+const pc=document.createElement('canvas');pc.width=512;pc.height=912;const pg=pc.getContext('2d'),phoneT=new THREE.CanvasTexture(pc);screen(4.05,7.2,phoneT,0,0,.27,phone);
+const steps=['Making it','Packing it','Checking it','Moving in','People use it'];let phoneKey='';
+const rr=(g,x,y,w,h,q)=>{g.beginPath();g.moveTo(x+q,y);g.arcTo(x+w,y,x+w,y+h,q);g.arcTo(x+w,y+h,x,y+h,q);g.arcTo(x,y+h,x,y,q);g.arcTo(x,y,x+w,y,q);g.closePath()};
+const drawPhone=(n,k)=>{const g=pg;g.fillStyle='#e9f7fb';g.fillRect(0,0,512,912);g.fillStyle='#06222e';rr(g,186,20,140,30,15);g.fill();
+  g.fillStyle='#06222e';g.font='700 66px "Chakra Petch","Segoe UI",sans-serif';g.textAlign='center';g.fillText(steps[n],256,170);
+  g.fillStyle=n===4?'#18b866':'#0b6bff';rr(g,126,240,260,260,64);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(210,350,20,0,7);g.arc(302,350,20,0,7);g.fill();g.strokeStyle='#fff';g.lineWidth=16;g.lineCap='round';g.beginPath();g.arc(256,390,48,.25,Math.PI-.25);g.stroke();
+  g.fillStyle='#b9d9e4';rr(g,66,590,380,34,17);g.fill();g.fillStyle='#18b866';rr(g,66,590,Math.max(34,380*k),34,17);g.fill();
+  for(let i=0;i<5;i++){const x=86+i*85;g.fillStyle=i<=n?'#18b866':'#b9d9e4';g.beginPath();g.arc(x,730,28,0,7);g.fill();if(i<=n){g.strokeStyle='#fff';g.lineWidth=8;g.beginPath();g.moveTo(x-12,731);g.lineTo(x-3,741);g.lineTo(x+13,720);g.stroke()}}
+  phoneT.needsUpdate=true};
+
+// the app: a small smiling icon
+const appy=group();{const b=round(1.2,1.2,.6,.3,M('blue'),appy);b.position.y=.68;for(const x of[-.24,.24])add(new THREE.SphereGeometry(.1,12,10),M('white'),x,.82,.35,appy,false);for(const x of[-.24,.24])add(new THREE.SphereGeometry(.05,10,8),M('ink'),x,.82,.44,appy,false);const m=new THREE.Mesh(new THREE.TorusGeometry(.2,.04,8,16,Math.PI),M('white'));m.rotation.z=Math.PI;m.position.set(0,.6,.37);appy.add(m)}
+
+// 1: pieces that snap together on a table
+const A1=spot(1);box(4.2,.2,2.2,M('steel'),0,.9,5.8,A1);for(const x of[-1.9,1.9])for(const z of[4.9,6.7])box(.18,.85,.18,M('ink'),x,.42,z,A1);
+const pieces=[['yel',-.31,.31],['blue',.31,.31],['green',-.31,-.31],['white',.31,-.31]].map(([k,x,y],i)=>{const g=group(0,0,0,A1);box(.6,.6,.6,M(k),0,0,0,g);for(const q of[-.15,.15])cyl(.1,.1,.1,10,M(k),q,.34,0,g,false);return{g,x,y,ox:[-1.5,1.5,-1.2,1.3][i],oy:[1.3,1.1,.1,.15][i],i}});
+{const m=group(-1.55,1,5.2,A1);box(1.3,.08,.8,M('ink'),0,.04,0,m);const l=group(0,.08,-.38,m);l.rotation.x=-.2;box(1.3,.9,.07,M('ink'),0,.45,0,l);screen(1.18,.78,code,0,.46,.045,l)}
+
+// 2: a cardboard box, and what the app needs to take along
+const card=M(0xd9a765),cardD=M(0xb98547);
+const crateP=group();box(1.9,.1,1.9,cardD,0,.05,0,crateP);for(const q of[-1,1]){box(1.9,1.4,.09,card,0,.75,q*.92,crateP);box(.09,1.4,1.8,card,q*.92,.75,0,crateP)}
+box(.5,.02,.5,M('white'),.3,.8,.98,crateP,false).rotation.x=Math.PI/2;
+const flaps=[0,1,2,3].map(i=>{const g=group(0,1.45,0,crateP);g.rotation.y=i*Math.PI/2;const h=group(0,0,.94,g);box(1.8,.06,.92,card,0,0,-.46,h);return h});
+const tape=box(.32,.03,1.92,M('blue'),0,1.52,0,crateP,false);
+const A2=spot(2);const closed=(x,z,k)=>{const g=group(x,0,z,A2);g.scale.setScalar(k);box(1.5,1.2,1.5,card,0,.6,0,g);box(.28,.02,1.52,M('blue'),0,1.21,0,g,false);box(.28,.5,.02,M('blue'),0,.97,.76,g,false)};closed(-2.1,4.9,1);closed(-2,5,.001);closed(2.15,4.8,.8);
+const kit=[0,1,2].map(i=>{const g=group(0,0,0,A2);if(i===0){cyl(.2,.2,.6,14,M('green'),0,0,0,g);cyl(.08,.08,.1,10,M('ink'),0,.35,0,g)}if(i===1){box(.62,.76,.16,M('yel'),0,0,0,g);box(.56,.7,.18,M('white'),.05,0,0,g)}if(i===2){const q=new THREE.Mesh(new THREE.TorusGeometry(.2,.07,8,18),M('blue'));q.position.y=.2;g.add(q);box(.11,.6,.11,M('blue'),0,-.25,0,g);box(.26,.1,.1,M('blue'),.12,-.5,0,g)}return g});
+
+// 3: a clipboard that ticks itself, and an inspector
+const A3=spot(3);const clip=group(-.2,3.05,4.5,A3);for(const x of[-1.1,1.1])box(.16,1.5,.16,M('ink'),x-.2,.7,4.4,A3);clip.rotation.x=-.08;box(3.3,3.9,.14,M('blue'),0,0,0,clip);box(1.2,.34,.26,M('ink'),0,1.95,.04,clip);
+const rows=['Does it open?','Does it work?','Is it safe?'];box(2.95,3.4,.04,M('white'),0,-.12,.1,clip,false);
+rows.forEach((w,i)=>screen(2,.44,tex(400,88,(g,W,H)=>{g.fillStyle='#fff';g.fillRect(0,0,W,H);g.fillStyle='#06222e';g.font='600 50px Barlow,"Segoe UI",sans-serif';g.textBaseline='middle';g.fillText(w,6,H/2)}),.36,.95-i*1.05,.14,clip));
+const ticks=[0,1,2].map(i=>{box(.62,.62,.04,M('steel'),-1.08,.95-i*1.05,.13,clip,false);const g=group(-1.08,.95-i*1.05,.2,clip),a=box(.13,.34,.08,M('green'),-.14,-.07,0,g,false),b=box(.13,.66,.08,M('green'),.1,.06,0,g,false);a.rotation.z=.75;b.rotation.z=-.6;return g});
+const bot=group(2.25,0,6.2,A3);bot.rotation.y=-.5;box(1,1,.8,M('white'),0,1,0,bot);box(1.15,.8,.9,M('white'),0,2,0,bot);box(.9,.5,.04,M('ink'),0,2,.46,bot,false);for(const x of[-.2,.2])add(new THREE.SphereGeometry(.09,10,8),new THREE.MeshBasicMaterial({color:0x2fe08a}),x,2.02,.5,bot,false);cyl(.04,.04,.4,8,M('ink'),0,2.6,0,bot);add(new THREE.SphereGeometry(.12,10,8),M('yel'),0,2.85,0,bot);for(const x of[-.28,.28])cyl(.2,.2,.45,14,M('ink'),x,.24,0,bot);box(.5,.3,.03,M('green'),0,1.05,.42,bot,false);
+const lens=group(-.65,1.25,.35,bot);{const t=new THREE.Mesh(new THREE.TorusGeometry(.4,.07,10,26),M('ink'));t.position.set(-.65,.35,.25);lens.add(t);const g=new THREE.Mesh(new THREE.CircleGeometry(.38,24),new THREE.MeshBasicMaterial({color:0x9fd4ff,transparent:true,opacity:.45,side:THREE.DoubleSide,depthWrite:false}));g.position.set(-.65,.35,.25);lens.add(g);const h=box(.7,.13,.13,M('yel'),0,0,.1,lens);h.rotation.z=-.5}
+
+// 4: a house that puts itself together on a plan
+const A4=spot(4);{const m=new THREE.Mesh(new THREE.PlaneGeometry(4.6,3.6),new THREE.MeshLambertMaterial({map:plan}));m.rotation.x=-Math.PI/2;m.position.set(0,.03,5.3);m.receiveShadow=true;A4.add(m)}
+const parts=[];const part=(d,f)=>{const g=group(0,0,4.8,A4);f(g);parts.push({g,d})};
+part(3.3,g=>box(3.4,.2,2.2,M('steel'),0,.1,0,g));
+part(3.38,g=>{box(3.1,2.1,.14,M('white'),0,1.25,-.95,g);box(.14,2.1,1.9,M('white'),-1.48,1.25,0,g);box(.14,2.1,1.9,M('white'),1.48,1.25,0,g)});
+part(3.48,g=>{box(.95,2.1,.14,M('white'),-1.08,1.25,.95,g);box(.95,2.1,.14,M('white'),1.08,1.25,.95,g);box(1.3,.5,.14,M('white'),0,2.05,.95,g)});
+const glow=new THREE.MeshBasicMaterial({color:0xffe08a});
+part(3.56,g=>{for(const x of[-1.08,1.08]){box(.62,.74,.06,M('blue'),x,1.45,1.02,g,false);box(.5,.62,.07,glow,x,1.45,1.03,g,false)}});
+part(3.64,g=>{const q=new THREE.Shape([new THREE.Vector2(-1.95,0),new THREE.Vector2(1.95,0),new THREE.Vector2(0,1.4)]),e=new THREE.ExtrudeGeometry(q,{depth:2.5,bevelEnabled:false});add(e,M('blue'),0,2.3,-1.25,g)});
+part(3.72,g=>{for(let i=0;i<4;i++)box(.13,.13,.05,new THREE.MeshBasicMaterial({color:i%2?0xffc629:0x2fe08a}),-.45+i*.3,2.68,1.28,g,false);cyl(.04,.04,.9,8,M('ink'),0,4,0,g);add(new THREE.SphereGeometry(.13,10,8),M('green'),0,4.5,0,g)});
+const puff=group(0,5.7,4.6,A4);[[0,0,0,.7],[.75,-.12,0,.52],[-.75,-.15,0,.5],[.3,.32,0,.5]].forEach(([x,y,z,q])=>add(new THREE.IcosahedronGeometry(q,1),M('white',{flatShading:true}),x,y,z,puff));
+
+// 5: people everywhere, and a heartbeat that is watched
+const A5=spot(5);const globe=group(0,2.05,5.4,A5);add(new THREE.SphereGeometry(1.55,32,22),M('blue'),0,0,0,globe);
+[[.3,.5,.75],[1.4,.1,.6],[2.3,.7,.62],[3.3,-.2,.8],[4.3,.55,.7],[5.3,-.5,.6],[.8,-.8,.5],[2.8,-.9,.45]].forEach(([a,b,q])=>{const o=add(new THREE.IcosahedronGeometry(q,1),M('green',{flatShading:true}),1.28*Math.cos(b)*Math.cos(a),1.28*Math.sin(b),1.28*Math.cos(b)*Math.sin(a),globe,false);o.lookAt(globe.getWorldPosition(V(0,0,0)));o.scale.z=.62});
+cyl(.3,.9,.5,20,M('ink'),0,.25,5.4,A5);
+const fans=[0,1,2,3,4].map(i=>{const g=group(0,0,0,A5);round(.62,1.05,.08,.1,M('ink'),g);screen(.52,.92,tex(104,184,(c,w,h)=>{c.fillStyle='#e9f7fb';c.fillRect(0,0,w,h);c.fillStyle=['#0b6bff','#18b866','#ffc629'][i%3];rr(c,22,40,60,60,15);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(42,64,5,0,7);c.arc(62,64,5,0,7);c.fill();c.strokeStyle='#fff';c.lineWidth=4;c.beginPath();c.arc(52,74,11,.2,2.94);c.stroke();c.fillStyle='#9cc3d1';c.fillRect(18,124,68,9);c.fillRect(18,144,44,9)}),0,0,.1,g);return{g,i}});
+const hc=document.createElement('canvas');hc.width=448;hc.height=160;const hg=hc.getContext('2d'),heartT=new THREE.CanvasTexture(hc);
+const hb=group(-2.55,0,6.5,A5);hb.rotation.y=.3;box(1.9,1,.12,M('ink'),0,1.5,0,hb);screen(1.76,.84,heartT,0,1.5,.08,hb);cyl(.07,.07,1,10,M('ink'),0,.5,0,hb);cyl(.4,.4,.08,18,M('ink'),0,.04,0,hb);
+const drawHeart=t=>{const g=hg;g.fillStyle='#03151d';g.fillRect(0,0,448,160);g.strokeStyle='#2fe08a';g.lineWidth=9;g.lineJoin='round';g.beginPath();for(let x=0;x<=448;x+=4){const u=((x/448*2-t*.7)%1+1)%1,y=80-(u>.4&&u<.46?(u-.4)*900:u>=.46&&u<.54?54-(u-.46)*1150:u>=.54&&u<.6?-38+(u-.54)*630:0);x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();heartT.needsUpdate=true};drawHeart(0);
+
+// where things are at each moment: [moment, station, x, y, z]
+const along=(keys,p)=>{let i=0;while(i<keys.length-2&&p>keys[i+1][0])i++;const a=keys[i],b=keys[i+1],k=clamp((p-a[0])/(b[0]-a[0])),t=ease(k);return{a:lerp(a[1],b[1],t),x:lerp(a[2],b[2],t),y:lerp(a[3],b[3],t),z:lerp(a[4],b[4],t),k,go:a[1]!==b[1]&&k>0&&k<1}};
+const appK=[[1,1,0,1,6.2],[1.45,1,0,1,6.2],[1.85,2,0,2.3,6],[2.12,2,0,2.3,6],[2.3,2,0,.1,6],[3.55,4,0,.2,7.1],[3.7,4,0,.02,7.1],[4.2,4,0,.02,7.1],[4.65,5,0,3.55,5.4],[9,5,0,3.55,5.4]];
+const boxK=[[1,2,0,0,6],[2.45,2,0,0,6],[2.85,3,0,0,6.7],[3.12,3,0,0,6.7],[3.5,4,0,0,7.1],[9,4,0,0,7.1]];
+const yashK=[[1,1,2.5,0,7],[1.35,1,2.5,0,7],[1.8,2,2.3,0,7],[2.35,2,2.3,0,7],[2.8,3,-2.3,0,7],[3.25,3,-2.3,0,7],[3.75,4,2.3,0,7],[4.25,4,2.3,0,7],[4.75,5,2.4,0,6.9],[9,5,2.4,0,6.9]];
+const put=(o,q)=>{o.position.copy(polar(q.a,q.x,q.y,q.z));o.rotation.y=(q.a-1)*STEP};
+const plainFrame=(p,t,dt,sway)=>{
+  worldP.rotation.y=-(p-1)*STEP+sway;phone.rotation.y=-worldP.rotation.y*1;
+  const n=p<1.6?0:p<2.6?1:p<3.25?2:p<4.4?3:4,key=n+'|'+Math.round((p-1)*12);if(key!==phoneKey){phoneKey=key;drawPhone(n,(p-1)/4)}
+  // pieces drift apart and snap together while the visitor is at the table
+  const snap=Math.max(span(p,1.12,1.4),calm?.0:span(Math.sin(t*1.1),.0,.7));pieces.forEach(o=>{const f=1-snap;o.g.position.set(lerp(o.x,o.ox,f),1.68+lerp(o.y,o.oy,f)+(calm?0:.12*f*Math.sin(t*2+o.i)),6.2+f*.25);o.g.rotation.set(f*.5*Math.sin(t+o.i),f*(o.i-1.5)*.7,0);o.g.visible=p<1.42||p>4.5});
+  const a=along(appK,p);put(appy,a);appy.visible=(p>=1.42&&p<2.33)||p>3.55;
+  if(a.go&&appy.visible)appy.position.y+=Math.abs(Math.sin(a.k*Math.PI*3))*1;else if(!calm&&appy.visible)appy.position.y+=.09*Math.abs(Math.sin(t*3));
+  appy.scale.setScalar(p<1.55&&p>=1.42?.7+.3*span(p,1.42,1.52):1);appy.rotation.y+=calm?0:.18*Math.sin(t*1.4);
+  const inn=span(p,2.12,2.32);kit.forEach((g,i)=>{const q=t*.8+i*2.1;g.position.set(1.55*Math.cos(q)*(1-inn),lerp(2.9+.2*Math.sin(t*2+i),.5,inn),6+1.1*Math.sin(q)*(1-inn));g.rotation.y=q;g.visible=p<2.36||p>4.5});
+  const b=along(boxK,p);put(crateP,b);if(b.go)crateP.position.y+=Math.sin(b.k*Math.PI)*.9;crateP.visible=true;
+  const away=span(p,3.6,3.75);crateP.scale.setScalar(Math.max(.001,1-away));if(p>4.5){put(crateP,{a:2,x:0,y:0,z:6});crateP.scale.setScalar(1)}
+  const shut=p>4.5?0:span(p,2.32,2.45)*(1-span(p,3.5,3.58));flaps.forEach((h,i)=>{h.rotation.x=lerp(2.5,i%2?.03:.0,shut)});tape.visible=shut>.95;
+  ticks.forEach((g,i)=>{const k=span(p,2.8+i*.07,2.86+i*.07);g.visible=k>.02;g.scale.setScalar(Math.max(.01,k*(k<1?1.4-.4*k:1)))});
+  lens.rotation.z=.12*Math.sin(t*1.7);lens.position.x=-.65+.18*Math.sin(t*1.1);bot.position.y=.05*Math.abs(Math.sin(t*2.2));
+  parts.forEach(o=>{const k=span(p,o.d,o.d+.14);o.g.visible=k>.01;o.g.position.y=(1-k)*3.2;o.g.scale.setScalar(.6+.4*k)});
+  puff.position.x=.35*Math.sin(t*.5);
+  globe.rotation.y=t*.35;const come=span(p,4.3,4.8);fans.forEach(o=>{const q=t*.35+o.i*STEP;o.g.visible=come>.02;o.g.scale.setScalar(Math.max(.01,come));o.g.position.set(2.35*Math.cos(q),2.1+.5*Math.sin(q*2+o.i),5.4+2.1*Math.sin(q));o.g.rotation.y=.3*Math.cos(q)});
+  const y=along(yashK,p);put(Y,y);if(y.go)Y.position.y+=Math.abs(Math.sin(y.k*Math.PI*6))*.4;Y.rotation.y+=y.go?Math.PI/2:-.12*Math.sign(y.x);
+  armR.rotation.z=y.go?.3:2.5+.35*Math.sin(t*5);armL.rotation.x=y.go?Math.sin(t*14)*.8:0;armL.rotation.z=-.12;
+  if(t-lastDash>.07||t<lastDash){lastDash=t;drawHeart(t)}
+};
+into=worldT;
+
 // camera at each stop: target, direction, radius that must fit
-const shots=[[V(1.4,1.2,1),V(.24,.6,1),14.4],[V(-8.9,1.9,-.7),V(-.28,.34,1),4.5],[V(-5.4,1.7,2.4),V(.42,.42,1),4],[V(.1,1.9,2.4),V(-.42,.42,1),4.9],[V(6.3,2.7,-.6),V(.42,.46,1),5.9],[V(12,2.5,-1.6),V(-.34,.28,1),5.2]];
+const shotsP=[[V(0,3.1,0),V(0,.42,1),10.6],[V(0,2.2,5.6),V(.1,.3,1),4.7],[V(0,2,5.6),V(-.12,.36,1),4.7],[V(0,2.6,5.4),V(.1,.28,1),5],[V(0,2.7,5.3),V(-.1,.3,1),5.2],[V(0,2.5,5.4),V(.08,.3,1),5]];
+const shotsT=[[V(1.4,1.2,1),V(.24,.6,1),14.4],[V(-8.9,1.9,-.7),V(-.28,.34,1),4.5],[V(-5.4,1.7,2.4),V(.42,.42,1),4],[V(.1,1.9,2.4),V(-.42,.42,1),4.9],[V(6.3,2.7,-.6),V(.42,.46,1),5.9],[V(12,2.5,-1.6),V(-.34,.28,1),5.2]];
 
 // day and night
 let night=null;const theme=()=>{const n=root.dataset.theme?root.dataset.theme==='dark':mq.matches;if(n===night)return;night=n;amb.intensity=n?.5:.66;amb.color.set(n?0x9fdcff:0xffffff);amb.groundColor.set(n?0x1d5468:0xc4e4ee);sun.color.set(n?0xa9d4ff:0xffffff);sun.intensity=n?.4:.56};
@@ -399,13 +497,15 @@ const line=()=>wide?innerHeight/2:innerHeight-16,mark=e=>{const r=(e.querySelect
 const where=()=>{const y=line(),m=secs.map(s=>mark(s));m[0]=secs[0].getBoundingClientRect().top+y;let i=0;while(i<m.length-1&&m[i+1]<y)i++;if(i===m.length-1)return i;const t=clamp((y-m[i])/(m[i+1]-m[i]));return i+(calm?Math.round(t):ease(clamp((t-.12)/.76)))};
 
 // labels over the model
-const pins=[['Code','desk',V(-9.4,3.9,-3)],['Docker','pack',V(-5.6,3.7,2.7)],['Pipeline','move',V(.1,4.6,2.7)],['Cloud servers','ground',V(5.4,5.2,-3.6)],['Monitoring','watch',V(12.7,4.9,-2.9)]].map(([t,id,v])=>{const a=document.createElement('a');a.className='pin';a.href='#'+id;a.textContent=t;a.onclick=e=>{e.preventDefault();scrollTo({top:scrollY+mark(document.getElementById(id))-line(),behavior:calm?'auto':'smooth'})};stage.append(a);return{a,v}});
+const pinsAt=(list,mode)=>list.map(([t,id,v])=>{const a=document.createElement('a');a.className='pin';a.hidden=true;a.href='#'+id;a.textContent=t;a.onclick=e=>{e.preventDefault();scrollTo({top:scrollY+mark(document.getElementById(id))-line(),behavior:calm?'auto':'smooth'})};stage.append(a);return{a,v,mode}});
+const pins=pinsAt([['Code','desk',V(-9.4,3.9,-3)],['Docker','pack',V(-5.6,3.7,2.7)],['Pipeline','move',V(.1,4.6,2.7)],['Cloud servers','ground',V(5.4,5.2,-3.6)],['Monitoring','watch',V(12.7,4.9,-2.9)]],'tech').concat(pinsAt([['Pieces','desk',1],['Box','pack',2],['Checks','move',3],['Home','ground',4],['People','watch',5]].map(([t,id,n])=>[t,id,n]),'plain'));
 
 // one app going through the whole pipeline
-let run=null;const go=document.getElementById('go'),status=document.getElementById('status');
-const say=[[1,'The code is ready'],[1.8,'Packing it into a container'],[2.35,'Building'],[2.75,'Testing'],[3.1,'Tests passed. Deploying'],[3.6,'Starting on the servers'],[4.2,'It’s live, and I’m watching it']];
+let mode=document.body.dataset.say,swap=1,run=null;const go=document.getElementById('go'),status=document.getElementById('status');
+const say={tech:[[1,'The code is ready'],[1.8,'Packing it into a container'],[2.35,'Building'],[2.75,'Testing'],[3.1,'Tests passed. Deploying'],[3.6,'Starting on the servers'],[4.2,'It’s live, and I’m watching it']],
+  plain:[[1,'Putting the pieces together'],[1.7,'Packing it with everything it needs'],[2.6,'Checking it'],[3.1,'All good. Building its home'],[4.3,'People are using it']]};
 const start=()=>{run=0;go.disabled=true};
-go.onclick=()=>{if(calm){status.textContent=say[6][1];return}start()};
+go.onclick=()=>{if(calm){status.textContent=say[mode].slice(-1)[0][1];return}start()};
 
 let lastDash=0;let px=0,py=0,mx=0,my=0;addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
 let s=where(),show=1,last=0,shown=true,yaw=0;
@@ -413,9 +513,14 @@ new IntersectionObserver(e=>{shown=e[0].isIntersecting}).observe(stage);
 const tmp=V(0,0,0);
 const frame=(t,dt)=>{
   const goal=where();s=calm?goal:s+(goal-s)*Math.min(1,dt*7);if(Math.abs(goal-s)<.0005)s=goal;
-  if(run!==null){run+=dt;if(s>.5||run>14.4){run=null;go.disabled=false;go.textContent='Deploy again'}else{const q=1+(run-1)*.3,m=run<1?'':say.filter(a=>a[0]<=q).pop()[1];if(status.textContent!==m)status.textContent=m}}
+  if(run!==null){run+=dt;if(s>.5||run>14.4){run=null;go.disabled=false;go.innerHTML='<span class="p">Follow it again</span><span class="t">Deploy again</span>'}else{const q=1+(run-1)*.3,m=run<1?'':say[mode].filter(a=>a[0]<=q).pop()[1];if(status.textContent!==m)status.textContent=m}}
   const p=run!==null?(run<1?5-4*ease(run):Math.min(5,1+(run-1)*.3)):s<1?5-4*span(s,.1,.95):s; // the model rewinds, then plays forward
 
+  // changing the wording changes the world: one folds away, the other unfolds
+  const asked=document.body.dataset.say;if(asked!==mode){swap-=calm?9:dt*3.2;if(swap<=0){mode=asked;swap=calm?1:0;phoneKey='';if(run!==null||(s<.3&&!calm))start();status.textContent=''}}else if(swap<1)swap=Math.min(1,swap+dt*1.7);
+  const plain=mode==='plain',W3=plain?worldP:worldT,b3=swap>=1?1:asked!==mode?ease(clamp(swap)):1+2.2*(swap-1)**3+1.2*(swap-1)**2;
+  worldP.visible=plain;worldT.visible=!plain;if(Y.parent!==W3)W3.add(Y);W3.scale.setScalar(Math.max(.001,b3));
+  if(plain){plainFrame(p,t,dt,calm?0:(1-clamp(s))*.1*Math.sin(t*.5)+(1-b3)*1.6)}else{worldT.rotation.y=(1-b3)*-1.2;
   // app
   const a=at(p),boxed=p>2.02;parcel.visible=!boxed;crate.visible=boxed;(boxed?crate:parcel).position.copy(a);
   const pop=boxed?1+.25*Math.sin(clamp((p-2.02)/.12)*Math.PI):1;crate.scale.setScalar(pop);
@@ -442,7 +547,9 @@ const frame=(t,dt)=>{
   cloud.position.x=6.2+.3*Math.sin(t*.3);cloud.position.y=8+.12*Math.sin(t*.7);
   drones.forEach(o=>{const k=t*.45+o.i*Math.PI;o.g.position.set(11.2+3*Math.cos(k),5.7+o.i*.6+.2*Math.sin(t*2+o.i),.2+1.6*Math.sin(k));o.g.rotation.y=.5*Math.sin(k);o.p.forEach(q=>q.rotation.y=t*22)});
 
+  }
   // camera
+  const shots=plain?shotsP:shotsT;
   const c=clamp(s,0,5),j=Math.min(4,Math.floor(c)),q=c-j,A=shots[j],D=shots[j+1],z=1-clamp(c);
   px+=(mx-px)*Math.min(1,dt*3);py+=(my-py)*Math.min(1,dt*3);
   const target=V(0,0,0).lerpVectors(A[0],D[0],q),dir=V(0,0,0).lerpVectors(A[1],D[1],q),rad=lerp(A[2],D[2],q);
@@ -451,7 +558,7 @@ const frame=(t,dt)=>{
   const lift=!wide?1:1,dist=rad*lift/(Math.tan(Math.PI/12)*Math.min(cam.aspect*fx*(wide?1:lerp(1.12,.98,z)),fy*1.25));
   cam.position.copy(target).addScaledVector(dir,dist);cam.far=dist+80;cam.lookAt(target);cam.setViewOffset(w,h,(.5-cx)*w,(.5-cy)*h,w,h);cam.updateMatrixWorld();
   const near=s<.35;stage.classList.toggle('away',!near);
-  if(near)pins.forEach(o=>{tmp.copy(o.v).project(cam);const b=o.a.offsetWidth/2,x=clamp((tmp.x*.5+.5)*w,b+6,w-b-6);o.a.style.transform=`translate(${(x-b).toFixed(1)}px,${((-tmp.y*.5+.5)*h-o.a.offsetHeight-16).toFixed(1)}px)`});
+  pins.forEach(o=>{o.a.hidden=o.mode!==mode});if(near)pins.forEach(o=>{if(o.a.hidden)return;if(o.mode==='plain'){const h=[0,3.2,3.2,4.7,4.6,4.6][o.v];tmp.copy(polar(o.v,0,h,6)).applyMatrix4(worldP.matrixWorld);o.a.style.zIndex=tmp.z>0?2:1;o.a.style.visibility=tmp.z>-2?'':'hidden'}else tmp.copy(o.v);tmp.project(cam);const b=o.a.offsetWidth/2,x=clamp((tmp.x*.5+.5)*w,b+6,w-b-6);o.a.style.transform=`translate(${(x-b).toFixed(1)}px,${((-tmp.y*.5+.5)*h-o.a.offsetHeight-16).toFixed(1)}px)`});
   R.render(scene,cam);
 };
 const loop=ms=>{const t=ms/1000,dt=Math.min(.05,t-last);last=t;if(shown)frame(calm?2.2:t,dt);requestAnimationFrame(loop)};

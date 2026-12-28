@@ -1,8 +1,9 @@
 # Yash Kapadi: DevOps portfolio
 
-A DevOps pipeline as an animated 3D model. Scroll to follow one app from a laptop, through a Docker build, Jenkins build, test and deploy gates, onto cloud servers and up on a monitoring wall.
+One app's journey, told in two animated 3D worlds. The button at the top switches between them:
 
-The "Plain words / Tech words" switch changes the descriptions for non-technical readers and engineers.
+- **Plain words:** a small smiling app travels round a turntable with a giant phone. It is built from blocks, boxed, checked, given a home and used by people.
+- **Tech words:** the same journey as a DevOps pipeline, with a Docker build, Jenkins gates, cloud server racks and a monitoring wall.
 
 ## Run it
 
