@@ -67,16 +67,11 @@ p{margin:0;max-width:62ch}a{color:inherit;text-underline-offset:4px}
 @keyframes rise{from{transform:translateY(105%)}}
 .story>.hero{align-items:flex-end;padding-bottom:clamp(18px,4vh,40px)}
 .story>.hero>div{width:100%;max-width:1240px;margin:auto;margin-bottom:0;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:18px 24px;pointer-events:none}
-.hero .intro{width:min(23vw,290px)}
-.hero .cta{order:3}.hero .act{order:4}.hero .intro p{font-size:clamp(17px,1.5vw,20px);line-height:1.4;font-weight:600}
-.hero .intro{flex-basis:auto;margin-right:60%}
-body:not(.is3d) .hero .intro{width:min(48vw,600px);margin-right:30%}
+.hero .intro{width:min(23vw,290px)}.hero .intro p{font-size:clamp(17px,1.5vw,20px);line-height:1.4;font-weight:600}
+body:not(.is3d) .hero .intro{width:min(48vw,600px)}
 #flat:not(.far) .cap2{opacity:0}
 .pin[hidden]{display:none}
 .act{position:relative;display:flex;flex-direction:column;align-items:flex-end;gap:12px;pointer-events:auto}
-.cta{pointer-events:auto;display:flex;gap:10px}
-.cta a{display:flex;align-items:center;justify-content:center;min-height:56px;padding:0 24px;border-radius:999px;font-weight:700;font-size:18px;line-height:1.1;text-decoration:none;background:var(--sheet);color:var(--ink);white-space:nowrap;box-shadow:0 10px 26px -14px rgba(3,21,29,.6);transition:transform .2s,background-color .2s}
-.cta a:hover{transform:translateY(-2px)}.cta .b1{background:var(--go);color:#fff}.cta .b1:hover{background:#0b6bff}.cta .b3{background:#0f7d45;color:#fff}.cta .b3:hover{background:#128a4c}
 /* the 2D diagram is the default; 3D replaces it only once it has drawn */
 #flat{position:absolute;inset:0;width:100%;height:100%;display:block}
 body.is3d #flat,body.is3d .in2,body:not(.is3d) .in3{display:none!important}body.is3d #flat{display:none}body:not(.is3d) .stage canvas{visibility:hidden}body:not(.is3d) .pin{display:none}
@@ -110,8 +105,7 @@ body.is3d #flat,body.is3d .in2,body:not(.is3d) .in3{display:none!important}body.
 .sheet dt{font-size:15px}.sheet dd{margin:0;font-weight:700;font-size:18px;line-height:1.25;grid-row:2}
 @media(max-width:820px){
  #name{font-size:min(26.5vw,17vh);white-space:normal;line-height:.84;top:78px}#name span{display:block}
- .story>.hero>div{flex-flow:column;align-items:stretch;gap:11px}.hero .intro,body:not(.is3d) .hero .intro{width:100%;margin:0}
- .cta{gap:7px}.cta a{flex:1 1 auto;min-height:48px;padding:0 10px;font-size:16px}.hero .intro p{font-size:17px}
+ .story>.hero>div{flex-flow:column;align-items:stretch;gap:11px}.hero .intro,body:not(.is3d) .hero .intro{width:100%;margin:0}.hero .intro p{font-size:17px}
  .act{align-items:stretch;gap:8px}.go{min-height:50px}#status{align-self:center;min-height:40px}
  .story>section:not(.hero){align-items:flex-end;padding-bottom:16px;min-height:160vh;min-height:160svh}
  .sheet{width:100%;padding:22px 20px 18px;border-radius:22px}.sheet h2{font-size:26px}.sheet>p{margin-top:10px;font-size:16px;line-height:1.42}.sheet dl{margin-top:14px;padding:10px 14px 12px}.sheet dd{font-size:16px}
@@ -125,7 +119,6 @@ body.is3d #flat,body.is3d .in2,body:not(.is3d) .in3{display:none!important}body.
     <section class="hero" data-stop="0"><div>
       <div class="intro"><p><span class="p">I get apps from a developer’s laptop to your screen, and I keep them running once they’re there.</span><span class="t">DevOps engineer working with AWS, Terraform, Docker and Jenkins, with a background in software development.</span></p></div>
       <div class="act"><p id="status" aria-live="polite"></p><button class="go" id="go"><span class="p">Follow an app</span><span class="t">Deploy an app</span></button></div>
-      <div class="cta"><a class="b1" href="#projects">View projects</a><a href="cv.html">View CV</a><a class="b3" href="#contact">Hire me</a></div>
     </div></section>
 
     <section data-stop="1" id="desk"><article class="sheet">
