@@ -2,10 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Yash Kapadi portfolio</title>
+<title>Yash Kapadi, DevOps engineer</title>
 <meta name="description" content="Yash Kapadi, DevOps engineer. Follow one app through an animated 3D DevOps pipeline, from a laptop to live servers.">
 <meta name="claude:search" content="Personal portfolio website of a DevOps engineer. The first screen shows an app travelling through a cloud pipeline, in animated 3D or as an animated 2D diagram on devices without 3D graphics. Has work history, public project cards, tools, freelance services, a CV page and contact, plus a switch between everyday and engineer wording. Ice blue and deep ink. Also a resume site.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b5fe0'/%3E%3Cpath d='M12 16l10 16v16M32 16L22 32M38 16v32M54 16L39 33l15 15' fill='none' stroke='%23fff' stroke-width='6.5'/%3E%3C/svg%3E">
+<meta property="og:type" content="website"><meta property="og:title" content="Yash Kapadi, DevOps engineer"><meta property="og:description" content="AWS, Terraform, Docker and Jenkins. See my projects, experience and services."><meta property="og:image" content="https://harbour-portfolio-coral.vercel.app/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Chakra+Petch:wght@600;700&display=swap">
 <style>
@@ -77,7 +79,7 @@ body:not(.is3d) .hero .intro{width:min(48vw,600px);margin-right:30%}
 .cta a:hover{transform:translateY(-2px)}.cta .b1{background:var(--go);color:#fff}.cta .b1:hover{background:#0b6bff}.cta .b3{background:#0f7d45;color:#fff}.cta .b3:hover{background:#128a4c}
 /* the 2D diagram is the default; 3D replaces it only once it has drawn */
 #flat{position:absolute;inset:0;width:100%;height:100%;display:block}
-body.is3d #flat{display:none}body:not(.is3d) .stage canvas{visibility:hidden}body:not(.is3d) .pin{display:none}
+body.is3d #flat,body.is3d .in2,body:not(.is3d) .in3{display:none!important}body.is3d #flat{display:none}body:not(.is3d) .stage canvas{visibility:hidden}body:not(.is3d) .pin{display:none}
 .f-tile{fill:light-dark(#fff,#24586c)}.f-side{fill:light-dark(#b9d6e0,#16404f)}.f-plan{fill:#0b5fe0}.f-ink{fill:light-dark(#0b3040,#0a2a37)}.f-blue{fill:#0b6bff}.f-app{fill:#0b6bff}.f-steel{fill:light-dark(#d5e6ec,#8fb3c0)}.f-yel{fill:#ffc629}.f-green{fill:#18b866}.f-white{fill:light-dark(#eef7fa,#cfe3ea)}
 #flat text{font-family:"Chakra Petch","Segoe UI",sans-serif;font-weight:700}
 .wire{fill:none;stroke:light-dark(#8fb9c9,#2a6076);stroke-width:11;stroke-linejoin:round;stroke-linecap:round}
@@ -130,35 +132,35 @@ body.is3d #flat{display:none}body:not(.is3d) .stage canvas{visibility:hidden}bod
       <h2><span class="p">Every app starts as small pieces</span><span class="t">Every app starts at a desk</span></h2>
       <p class="p">Somebody has to write it. In my first jobs that was me: I built the screens people click on and the engine behind them, then wrote programs that test other programs. So I know what developers need.</p>
       <p class="t">I wrote software before I ran it: ReactJS front end and Java and Spring REST APIs for the Somico client portal, then Python and Selenium test automation on an HPCL project.</p>
-      <dl><dt>In the model</dt><dd><span class="p">Building blocks</span><span class="t">The laptop</span></dd><dt>In real life</dt><dd><span class="p">Writing the code</span><span class="t">React, Java, Python</span></dd></dl>
+      <dl><dt>In the model</dt><dd><span class="p in3">Building blocks</span><span class="p in2">The laptop</span><span class="t">The laptop</span></dd><dt>In real life</dt><dd><span class="p">Writing the code</span><span class="t">React, Java, Python</span></dd></dl>
     </article></section>
 
     <section data-stop="2" id="pack"><article class="sheet">
       <h2><span class="p">Then it goes in a box</span><span class="t">Then it goes in a container</span></h2>
       <p class="p">An app that works on one computer can break on the next. I pack it together with everything it needs, so it behaves the same wherever it is opened.</p>
       <p class="t">I containerize applications with Docker so development, staging and production run in the same environment, and I support those containers in production.</p>
-      <dl><dt>In the model</dt><dd><span class="p">The box</span><span class="t">The build machine</span></dd><dt>In real life</dt><dd><span class="p">A tool called Docker</span><span class="t">Docker</span></dd></dl>
+      <dl><dt>In the model</dt><dd><span class="p in3">The box</span><span class="p in2">The packing machine</span><span class="t">The build machine</span></dd><dt>In real life</dt><dd><span class="p">A tool called Docker</span><span class="t">Docker</span></dd></dl>
     </article></section>
 
     <section data-stop="3" id="move"><article class="sheet">
       <h2><span class="p">It gets checked, every time</span><span class="t">A pipeline checks it, every time</span></h2>
       <p class="p">Releasing updates by hand is slow, and tired people make mistakes. I set up a line of automatic checks that builds each new version, tests it and puts it live in the same way every time.</p>
       <p class="t">I build, maintain and troubleshoot Jenkins CI/CD pipelines that automate build, test and deployment, which cuts manual effort and makes releases consistent.</p>
-      <dl><dt>In the model</dt><dd><span class="p">The checklist</span><span class="t">The three gates</span></dd><dt>In real life</dt><dd><span class="p">A tool called Jenkins</span><span class="t">Jenkins CI/CD</span></dd></dl>
+      <dl><dt>In the model</dt><dd><span class="p in3">The checklist</span><span class="p in2">The three gates</span><span class="t">The three gates</span></dd><dt>In real life</dt><dd><span class="p">A tool called Jenkins</span><span class="t">Jenkins CI/CD</span></dd></dl>
     </article></section>
 
     <section data-stop="4" id="ground"><article class="sheet">
       <h2><span class="p">Its home builds itself from a plan</span><span class="t">The servers are built from code</span></h2>
       <p class="p">Apps live on computers rented from Amazon. I don’t set those up by clicking around. I write one exact plan, and the servers, network, locks and storage all build themselves from it.</p>
       <p class="t">I designed and provisioned complete production infrastructure on AWS with Terraform: VPC, EC2, RDS, IAM roles, Route53 and security groups, using reusable modules and remote state.</p>
-      <dl><dt>In the model</dt><dd><span class="p">The house</span><span class="t">The server racks</span></dd><dt>In real life</dt><dd><span class="p">Amazon’s cloud, set up with Terraform</span><span class="t">AWS and Terraform</span></dd></dl>
+      <dl><dt>In the model</dt><dd><span class="p in3">The house</span><span class="p in2">The servers</span><span class="t">The server racks</span></dd><dt>In real life</dt><dd><span class="p">Amazon’s cloud, set up with Terraform</span><span class="t">AWS and Terraform</span></dd></dl>
     </article></section>
 
     <section data-stop="5" id="watch"><article class="sheet">
       <h2>And then I keep it running</h2>
       <p class="p">People are using the app now, so it can’t go down. I watch the computers it runs on and step in when something goes wrong. Small robots carry the warnings and make the backup copies.</p>
       <p class="t">I monitor and troubleshoot Linux and EC2 production servers. Bash scripts handle provisioning, log rotation, backups and health checks, and n8n workflows route alerts and notifications.</p>
-      <dl><dt>In the model</dt><dd><span class="p">The globe and heartbeat</span><span class="t">Screens and robots</span></dd><dt>In real life</dt><dd><span class="p">Watching, alerts, backups</span><span class="t">Monitoring, Bash, n8n</span></dd></dl>
+      <dl><dt>In the model</dt><dd><span class="p in3">The globe and heartbeat</span><span class="p in2">The screen and phones</span><span class="t in3">Screens and robots</span><span class="t in2">The screen and phones</span></dd><dt>In real life</dt><dd><span class="p">Watching, alerts, backups</span><span class="t">Monitoring, Bash, n8n</span></dd></dl>
     </article></section>
   </div>
 </div>
@@ -285,7 +287,7 @@ body.is3d #flat{display:none}body:not(.is3d) .stage canvas{visibility:hidden}bod
 .lay.soon:not(.ghost) .plate{background:#123f51;border:2px dashed #7fb6c9}
 /* the list */
 .areas{padding-top:4vh}
-.area{min-height:74vh;padding:9vh 0;display:flex;flex-direction:column;justify-content:center}
+.area{min-height:58vh;padding:6vh 0;display:flex;flex-direction:column;justify-content:center}
 .area h3{font-size:clamp(22px,2vw,27px);display:flex;align-items:center;gap:12px;margin-bottom:10px}
 .area h3::before{content:"";width:16px;height:16px;background:var(--k);border-radius:4px}
 .area.soon h3::before{background:none;border:2px dashed #ffc629}
@@ -502,10 +504,10 @@ const nodes=[
  {h:80,top:104,back:tile(80)+cube(-52,0,-22,104,6,70,'f-steel')+face([T(-44,6.5,2),T(44,6.5,2),T(44,6.5,36),T(-44,6.5,36)],'f-ink')+cube(-52,6,-30,104,70,6,'f-ink')+onLeft(-52,76,-24,code.map(([c,w],i)=>`<rect class="type" style="animation-delay:${i*.45}s" x="${9+[0,8,16,16,8,0][i]}" y="${10+i*9}" width="${w}" height="4.6" rx="2" fill="${c}"/>`).join(''))+cube(58,0,30,13,15,13,'f-yel')},
  {h:80,top:128,back:tile(80)+cube(-46,0,-42,92,66,84,'f-blue')+onLeft(-46,66,42,`<rect x="22" y="26" width="48" height="40" rx="3" fill="#03151d"/>`+words('pack it','docker build','x="46" y="17" text-anchor="middle" fill="#fff" font-size="13.5"'))+cube(-50,66,-46,100,12,92,'f-ink')+`<g class="pist">${cube(-14,78,-14,28,18,28,'f-yel')}</g>`},
  {h:96,top:112,back:tile(96)+cube(-92,0,-17,184,8,34,'f-ink')+[-58,0,58].map(x=>cube(x-7,0,-38,14,62,11,'f-white')).join(''),front:[-58,0,58].map((x,i)=>{const[a,b]=T(x,88,0);return cube(x-7,0,27,14,62,11,'f-white')+cube(x-8,62,-39,16,13,78,'f-white')+`<circle class="lamp" cx="${a}" cy="${b}" r="8.5"/>`+words(['Made','Works','Safe'][i],['Build','Test','Deploy'][i],`class="cap2" x="${a}" y="${b-14}" text-anchor="middle" font-size="13"`)}).join('')},
- {h:134,top:268,back:tile(134,'f-plan')+grid(134)+`<g class="puff" fill="#fff"><g transform="translate(0 -226)"><circle cx="-38" cy="6" r="23"/><circle r="33" cy="-6"/><circle cx="38" cy="4" r="25"/><rect x="-60" y="4" width="122" height="25" rx="12.5"/></g></g><g class="rise" stroke-linecap="round"><path d="M-46-190V-130M0-190v44M46-190V-130"/></g>`+[[-108,-108,96],[-60,-108,122],[-12,-108,122],[36,-108,96],[-108,-52,70],[-60,-52,70]].map((a,i)=>rack(...a,i)).join('')+can(66,-34)+`<g transform="translate(${T(62,0,62)})"><ellipse rx="52" ry="30" class="f-ink"/><ellipse class="pad" rx="42" ry="24"/></g>`+words('Files','S3','class="cap3" x="'+(T(66,0,-34)[0]+42)+'" y="'+(T(66,0,-34)[1]+2)+'" text-anchor="middle" font-size="13"')},
+ {h:134,top:236,back:tile(134,'f-plan')+grid(134)+`<g class="puff" fill="#fff"><g transform="translate(0 -190)"><circle cx="-38" cy="6" r="23"/><circle r="33" cy="-6"/><circle cx="38" cy="4" r="25"/><rect x="-60" y="4" width="122" height="25" rx="12.5"/></g></g><g class="rise" stroke-linecap="round"><path d="M-46-154V-100M0-154v40M46-154V-100"/></g>`+[[-108,-108,96],[-60,-108,122],[-12,-108,122],[36,-108,96],[-108,-52,70],[-60,-52,70]].map((a,i)=>rack(...a,i)).join('')+can(66,-34)+`<g transform="translate(${T(62,0,62)})"><ellipse rx="52" ry="30" class="f-ink"/><ellipse class="pad" rx="42" ry="24"/></g>`+words('Data','RDS','class="cap3" x="'+(T(66,0,-34)[0]+42)+'" y="'+(T(66,0,-34)[1]+2)+'" text-anchor="middle" font-size="13"')},
  {h:92,top:140,back:tile(92)+cube(-64,0,-38,128,16,10,'f-ink')+cube(-74,16,-40,148,88,8,'f-ink')+onLeft(-74,104,-32,`<rect x="6" y="6" width="136" height="76" fill="#0c3242"/><path d="M6 28h136M6 46h136" stroke="#1d5468"/><svg x="6" y="6" width="136" height="50"><path class="wave" d="${wave}" fill="none" stroke="#2fe08a" stroke-width="4"/></svg>`+[18,12,22,15,20].map((h,i)=>`<rect class="bar" style="animation-delay:-${i*.4}s" x="${13+i*12}" y="${79-h}" width="8" height="${h}" fill="#5fb0ff"/>`).join('')+`<g class="beats">${[0,1,2,3].map(i=>`<circle cx="${88+i*14}" cy="69" r="4.5"/>`).join('')}</g>`)+phone(-52,34,'#0b6bff')+phone(-14,40,'#18b866')+phone(24,46,'#ffc629')}];
 // where each part stands: a wide row, or a snake on phones
-const spots={wide:[[100,318],[338,222],[585,350],[868,226],[1140,356]],tall:[[118,140],[392,84],[610,226],[486,486],[126,420]]},box={wide:[-42,-46,1302,500],tall:[-22,-46,776,664]};
+const spots={wide:[[100,318],[338,222],[585,350],[868,250],[1140,356]],tall:[[118,140],[392,104],[610,226],[486,486],[126,420]]},box={wide:[-42,-14,1302,470],tall:[-22,-46,776,664]};
 const ids=['desk','pack','move','ground','watch'],chips=[['Making','Code'],['Packing','Docker build'],['Checking','Pipeline'],['Its home','AWS cloud'],['Watching','Monitoring']];
 let L='wide',W=1,H=1,links=[];
 const draw=()=>{const S=spots[L];
@@ -531,7 +533,7 @@ const paint=(dt,t)=>{
   if(run!==null){run+=dt;if(s>.5||run>14.4){run=null;go.disabled=false;go.innerHTML='<span class="p">Follow it again</span><span class="t">Deploy again</span>'}else{const q=1+(run-1)*.3,m=run<1?'':say[mode].filter(a=>a[0]<=q).pop()[1];if(status.textContent!==m)status.textContent=m}}
   const p=run!==null?(run<1?5-4*ease(run):Math.min(5,1+(run-1)*.3)):s<1?5-4*span(s,.1,.95):s;
   // camera
-  const S=spots[L],b=box[L],W2=w>820,c=clamp(s,0,5),j=Math.min(4,Math.floor(c)),q=c-j,shot=i=>{if(i===0){const k=W2?Math.min(w*.92/b[2],h*.5/b[3]):Math.min(w*.97/b[2],h*.335/b[3]);return[b[0]+b[2]/2,b[1]+b[3]/2,k,w/2,h*(W2?.535:.49)]}const n=nodes[i-1],r=n.h*1.8,tall=n.h+n.top;return[S[i-1][0],S[i-1][1]+(n.h-n.top)/2,W2?Math.min(w*.46/(2*r),h*.66/tall):Math.min(w*.94/(2*r),h*.4/tall),w*(W2?.71:.5),h*(W2?.53:.28)]},A=shot(j),B=shot(j+1),v=A.map((a,i)=>i===2?a*Math.pow(B[2]/a,q):lerp(a,B[i],q));
+  const S=spots[L],b=box[L],W2=w>820,c=clamp(s,0,5),j=Math.min(4,Math.floor(c)),q=c-j,shot=i=>{if(i===0){const k=W2?Math.min(w*.92/b[2],h*.455/b[3]):Math.min(w*.97/b[2],h*.335/b[3]);return[b[0]+b[2]/2,b[1]+b[3]/2,k,w/2,h*(W2?.548:.488)]}const n=nodes[i-1],r=n.h*1.8,tall=n.h+n.top;return[S[i-1][0],S[i-1][1]+(n.h-n.top)/2,W2?Math.min(w*.46/(2*r),h*.66/tall):Math.min(w*.94/(2*r),h*.4/tall),w*(W2?.71:.5),h*(W2?.53:.28)]},A=shot(j),B=shot(j+1),v=A.map((a,i)=>i===2?a*Math.pow(B[2]/a,q):lerp(a,B[i],q));
   svg.firstChild.setAttribute('transform',`translate(${v[3].toFixed(1)} ${v[4].toFixed(1)}) scale(${v[2].toFixed(4)}) translate(${(-v[0]).toFixed(1)} ${(-v[1]).toFixed(1)})`);
   const z=1-clamp(c);nameEl.style.transform=`translateY(${(-(1-z)*46).toFixed(1)}vh)`;nameEl.style.visibility=z<.02?'hidden':'';
   svg.querySelectorAll('.chip').forEach(a=>{a.setAttribute('transform',`translate(${a.dataset.x} ${a.dataset.y}) scale(${((W2?1:.86)/v[2]).toFixed(3)})`)});svg.classList.toggle('far',s>.35);
