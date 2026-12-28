@@ -2,8 +2,8 @@
 
 One app's journey, told in two animated 3D worlds. The button at the top switches between them:
 
-- **Simple:** a small smiling app travels round a turntable with a giant phone. It is built from blocks, boxed, checked, given a home and used by people.
-- **Technical:** the same journey as a DevOps pipeline, with a Docker build, Jenkins gates, cloud server racks and a monitoring wall.
+- **Simple:** a developer at his desk makes an app, packs it in a box, has it checked, takes it by bike and hands it to a customer at the door.
+- **Technical:** the same person codes at his desk, carries the code to a Docker build, walks it through the Jenkins gates, puts it on the cloud servers and sits down at the monitoring wall.
 
 ## Run it
 
