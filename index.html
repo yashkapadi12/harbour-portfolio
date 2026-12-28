@@ -220,6 +220,7 @@ body.is3d #flat,body.is3d .in2,body:not(.is3d) .in3{display:none!important}body.
 .proj h3{font-size:clamp(25px,2.2vw,31px);letter-spacing:-.02em;margin-top:20px}.proj h3+p{margin-top:10px}
 .proj .tools{margin:18px 12px 0;padding:0}.proj .tools span{background:var(--ground)}
 .proof{font-size:15px;margin-top:auto;padding-top:18px;display:flex;gap:9px;align-items:center}.proof b{width:11px;height:11px;border-radius:50%;background:#7fa3b1;flex:none}.proof .ok{background:#18b866}
+a.proof{min-height:44px;padding-bottom:4px}a.proof span{text-decoration:underline;text-underline-offset:4px;font-weight:600}a.proof:hover span{color:#0b6bff}
 .code{display:grid;place-items:center;min-height:50px;border-radius:999px;background:var(--ink);color:var(--sheet);font-weight:700;text-decoration:none;margin-top:12px;transition:background-color .2s}.code:hover{background:#0b5fe0;color:#fff}
 .flowline{list-style:none;margin:0;padding:0;display:grid;gap:7px}.flowline li{display:flex;align-items:center;gap:11px;font:700 16px/1.2 "Chakra Petch","Segoe UI",sans-serif}
 .flowline li::before{content:"";width:17px;height:17px;border-radius:50%;background:#2a6076;flex:none;animation:pass 6s infinite;animation-delay:calc(var(--n)*.8s)}
@@ -240,12 +241,12 @@ body.is3d #flat,body.is3d .in2,body:not(.is3d) .in3{display:none!important}body.
       <div class="art"><ol class="flowline"><li style="--n:0"><span class="p">Test</span><span class="t">pytest</span></li><li style="--n:1"><span class="p">Pack</span><span class="t">docker build</span></li><li style="--n:2"><span class="p">Scan</span><span class="t">Trivy scan</span></li><li style="--n:3"><span class="p">Keep</span><span class="t">Artifact</span></li></ol></div>
       <h3>One-click release pipeline</h3><p><span class="p">Every change is tested, packed and scanned for security holes on its own. If the scan finds a serious problem, the release stops.</span><span class="t">GitHub Actions workflow for a small Flask API: pytest, a Docker build, then a Trivy scan that fails on high or critical findings. The image runs as a non-root user and is kept as a build artifact for seven days.</span></p>
       <p class="tools"><span>GitHub Actions</span><span>Docker</span><span>Trivy</span><span>Python</span></p>
-      <p class="proof"><b class="ok"></b>Latest run passed, 28 December 2026</p>
+      <a class="proof" href="https://github.com/yashkapadi12/one-click-release-pipeline/actions/runs/52239798621"><b class="ok"></b><span>CI run passed, 28 December 2026</span></a>
       <a class="code" href="https://github.com/yashkapadi12/one-click-release-pipeline">View the code<span class="vh">, One-click release pipeline</span></a></article><article class="proj">
       <div class="art"><div class="vpc"><span>VPC</span><i class="pub"><span class="p">Open</span><span class="t">Public A</span></i><i class="pub"><span class="p">Open</span><span class="t">Public B</span></i><i><span class="p">Closed</span><span class="t">Private A</span></i><i><span class="p">Closed</span><span class="t">Private B</span></i></div></div>
       <h3>Terraform network on AWS</h3><p><span class="p">A written plan that sets up a private network on Amazon’s cloud, with a public side and a closed side. The plan is checked each time it changes.</span><span class="t">Reusable network module wired into a dev environment: a VPC, two public and two private subnets across availability zones, an internet gateway and public routing. CI runs fmt and validate on every push.</span></p>
       <p class="tools"><span>Terraform</span><span>AWS VPC</span><span>GitHub Actions</span></p>
-      <p class="proof"><b class="ok"></b>Latest check passed, 26 October 2026</p>
+      <a class="proof" href="https://github.com/yashkapadi12/terraform-iac-platform/actions/runs/40284996439"><b class="ok"></b><span>CI run passed, 26 October 2026</span></a>
       <a class="code" href="https://github.com/yashkapadi12/terraform-iac-platform">View the code<span class="vh">, Terraform network on AWS</span></a></article><article class="proj">
       <div class="art"><svg class="graph" viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><path class="g" d="M0 30H300M0 60H300M0 90H300"/><path class="lim" d="M0 34H300"/><path class="ln" d="M0 71.9L6 60.6L12 57.1L18 59.9L24 65.3L30 69.2L36 70.2L42 69.5L48 70.5L54 76.4L60 88.0L66 102.4L72 114.6L78 119.3L84 114.1L90 100.4L96 82.8L102 67.4L108 58.7L114 57.6L120 61.7L126 66.9L132 69.8L138 69.9L144 69.3L150 71.7L156 79.7L162 92.7L168 107.0L174 117.2L180 118.7L186 110.3L192 94.6L198 77.2L204 63.7L210 57.6L216 58.7L222 63.6L228 68.2L234 70.1L240 69.5L246 69.5L252 73.6L258 83.5L264 97.5L270 111.1L276 118.8L282 117.0L288 105.7L294 88.8L300 72.1L306 60.9L312 57.4L318 60.2L324 65.4L330 69.2L336 69.9L342 69.1L348 70.2L354 76.2L360 87.9L366 102.4L372 114.6L378 119.4L384 114.2L390 100.4L396 82.9L402 67.6L408 59.0L414 57.9L420 61.9L426 66.9L432 69.7L438 69.6L444 69.0L450 71.4L456 79.5L462 92.6L468 107.0L474 117.3L480 118.8L486 110.4L492 94.7L498 77.3L504 64.0L510 57.9L516 58.9L522 63.7L528 68.2L534 69.9L540 69.2L546 69.2L552 73.3L558 83.3L564 97.5L570 111.2L576 118.9L582 117.1L588 105.8L594 88.9L600 72.3"/></svg></div>
       <h3>Monitoring stack</h3><p><span class="p">One command starts a small app with a live dashboard and a warning rule, so trouble shows up on a screen first.</span><span class="t">Docker Compose stack: a Flask app that exposes metrics, Prometheus scraping it every 15 seconds with an alert rule on request rate, and Grafana with its data source and dashboard provisioned from files.</span></p>
@@ -320,8 +321,8 @@ body.is3d #flat,body.is3d .in2,body:not(.is3d) .in3{display:none!important}body.
 </style>
 <section class="band" id="services"><div class="wrap">
   <h2>Freelance services</h2>
-  <p class="lead"><span class="p">Four things I can do for your app or website.</span><span class="t">DevOps work I take on for teams and founders.</span></p>
-  <ul class="svcs"><li><h3>Cloud setup</h3><p><span class="p">I set up the servers, network, database and access rules your app needs on Amazon’s cloud, all from a written plan you keep.</span><span class="t">AWS infrastructure in Terraform: VPC, EC2, RDS, IAM, Route53 and security groups, in reusable modules with remote state.</span></p></li><li><h3>Automatic releases</h3><p><span class="p">I replace hand-made updates with a line of checks, so each new version is built, tested and put live the same way.</span><span class="t">Jenkins or GitHub Actions pipelines for build, test and deployment, or repairs to the pipeline you already have.</span></p></li><li><h3>Packing your app</h3><p><span class="p">I pack your app with everything it needs, so it stops breaking when it moves to another computer.</span><span class="t">Dockerfiles and images that keep development, staging and production the same.</span></p></li><li><h3>Server care</h3><p><span class="p">I watch your servers, sort out what goes wrong, and set up backups and warnings that run without anyone remembering them.</span><span class="t">Linux and EC2 upkeep: health checks, log rotation and backups in Bash, with alerts routed through n8n.</span></p></li></ul>
+  <p class="lead"><span class="p">Five things I can do for your app or website.</span><span class="t">Development and DevOps work I take on for teams and founders.</span></p>
+  <ul class="svcs"><li><h3>Website development</h3><p><span class="p">I build your website or web app, from the screens people click on to the part that works behind them, and then put it online.</span><span class="t">ReactJS front ends with Java and Spring REST APIs, packed in Docker and deployed through an automated pipeline.</span></p></li><li><h3>Cloud setup</h3><p><span class="p">I set up the servers, network, database and access rules your app needs on Amazon’s cloud, all from a written plan you keep.</span><span class="t">AWS infrastructure in Terraform: VPC, EC2, RDS, IAM, Route53 and security groups, in reusable modules with remote state.</span></p></li><li><h3>Automatic releases</h3><p><span class="p">I replace hand-made updates with a line of checks, so each new version is built, tested and put live the same way.</span><span class="t">Jenkins or GitHub Actions pipelines for build, test and deployment, or repairs to the pipeline you already have.</span></p></li><li><h3>Packing your app</h3><p><span class="p">I pack your app with everything it needs, so it stops breaking when it moves to another computer.</span><span class="t">Dockerfiles and images that keep development, staging and production the same.</span></p></li><li><h3>Server care</h3><p><span class="p">I watch your servers, sort out what goes wrong, and set up backups and warnings that run without anyone remembering them.</span><span class="t">Linux and EC2 upkeep: health checks, log rotation and backups in Bash, with alerts routed through n8n.</span></p></li></ul>
   <div class="how"><div><b>Tell me what you have</b>An email with a few lines about your app is enough.</div><div><b>Agree the plan</b>We settle the scope and the price in writing before I start.</div><div><b>Keep everything</b>The code and the notes are yours at the end.</div><a href="mailto:yashkapadi74909@outlook.com?subject=Freelance%20project">Email me</a></div>
 </div></section>
 
@@ -342,6 +343,7 @@ body.is3d #flat,body.is3d .in2,body:not(.is3d) .in3{display:none!important}body.
 .ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:clamp(18px,3.4vh,56px) 0 0;text-align:left}
 .ways>*{display:block;background:var(--sheet);border-radius:20px;padding:18px 22px;text-decoration:none;transition:background-color .25s,color .25s,transform .25s}
 .ways a:hover{background:#0b5fe0;color:#fff;transform:translateY(-4px)}
+.cvs a{display:block;width:fit-content;font-weight:700;font-size:18px;line-height:1.3;padding:4px 0;margin-top:2px}.cvs a+a{margin-top:0}.cvs [hidden]{display:none}.ways .cvs a:hover{background:none;color:#0b6bff;transform:none}
 .ways span{display:block;font-size:15px}.ways b{display:block;font-size:18px;line-height:1.3;overflow-wrap:anywhere;margin-top:2px}
 .foot{display:flex;justify-content:space-between;gap:16px;width:100%;max-width:1240px;margin:20px auto 0;font-size:15px}.foot a{padding:10px 0;margin:-10px 0}
 @media(max-width:1100px){.ways{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -354,7 +356,7 @@ body.is3d #flat,body.is3d .in2,body:not(.is3d) .in3{display:none!important}body.
   <div class="ways">
     <a href="https://www.linkedin.com/in/yashkapadi6/"><span>LinkedIn</span><b>linkedin.com/in/yashkapadi6</b></a>
     <a href="https://github.com/yashkapadi12"><span>GitHub</span><b>github.com/yashkapadi12</b></a>
-    <a href="cv.html"><span>CV</span><b>View my CV</b></a>
+    <div class="cvs"><span>CV</span><a href="cv.html">Read it online</a><a class="pdf" href="Yash-Kapadi-CV.pdf" download="Yash-Kapadi-CV.pdf" hidden>Download PDF</a></div>
     <div><span>Education</span><b>Bachelor of Computer Application, L.J. University, 2018 to 2022</b></div>
   </div>
   </div>
@@ -467,6 +469,8 @@ const say=m=>{ // keep the section being read in place while the wording changes
 };
 P.onclick=()=>say('plain');T.onclick=()=>say('tech');
 try{if(localStorage.getItem('say')==='tech')say('tech')}catch{}
+// the PDF link appears only where the file is really there
+fetch('Yash-Kapadi-CV.pdf',{method:'HEAD'}).then(r=>{if(r.ok&&/pdf/.test(r.headers.get('content-type')||''))document.querySelector('.pdf').hidden=false}).catch(()=>{});
 const cp=document.getElementById('copy');
 cp.onclick=async()=>{try{await navigator.clipboard.writeText('yashkapadi74909@outlook.com');cp.textContent='Email copied'}catch{cp.textContent='Select the address to copy'}setTimeout(()=>cp.textContent='Copy email',2500)};
 }
@@ -500,9 +504,10 @@ const nodes=[
  {h:134,top:236,back:tile(134,'f-plan')+grid(134)+`<g class="puff" fill="#fff"><g transform="translate(0 -190)"><circle cx="-38" cy="6" r="23"/><circle r="33" cy="-6"/><circle cx="38" cy="4" r="25"/><rect x="-60" y="4" width="122" height="25" rx="12.5"/></g></g><g class="rise" stroke-linecap="round"><path d="M-46-154V-100M0-154v40M46-154V-100"/></g>`+[[-108,-108,96],[-60,-108,122],[-12,-108,122],[36,-108,96],[-108,-52,70],[-60,-52,70]].map((a,i)=>rack(...a,i)).join('')+can(66,-34)+`<g transform="translate(${T(62,0,62)})"><ellipse rx="52" ry="30" class="f-ink"/><ellipse class="pad" rx="42" ry="24"/></g>`+words('Data','RDS','class="cap3" x="'+(T(66,0,-34)[0]+42)+'" y="'+(T(66,0,-34)[1]+2)+'" text-anchor="middle" font-size="13"')},
  {h:92,top:140,back:tile(92)+cube(-64,0,-38,128,16,10,'f-ink')+cube(-74,16,-40,148,88,8,'f-ink')+onLeft(-74,104,-32,`<rect x="6" y="6" width="136" height="76" fill="#0c3242"/><path d="M6 28h136M6 46h136" stroke="#1d5468"/><svg x="6" y="6" width="136" height="50"><path class="wave" d="${wave}" fill="none" stroke="#2fe08a" stroke-width="4"/></svg>`+[18,12,22,15,20].map((h,i)=>`<rect class="bar" style="animation-delay:-${i*.4}s" x="${13+i*12}" y="${79-h}" width="8" height="${h}" fill="#5fb0ff"/>`).join('')+`<g class="beats">${[0,1,2,3].map(i=>`<circle cx="${88+i*14}" cy="69" r="4.5"/>`).join('')}</g>`)+phone(-52,34,'#0b6bff')+phone(-14,40,'#18b866')+phone(24,46,'#ffc629')}];
 // where each part stands: a wide row, or a snake on phones
-const spots={wide:[[100,318],[338,222],[585,350],[868,250],[1140,356]],tall:[[118,140],[392,104],[610,226],[486,486],[126,420]]},box={wide:[-42,-14,1302,470],tall:[-22,-46,776,664]};
+const spots={wide:[[100,318],[338,222],[585,350],[868,250],[1140,356]],tall:[[118,140],[392,104],[610,226],[486,486],[126,420]]},box={wide:[-42,14,1302,447],tall:[-22,-24,776,657]};
 const ids=['desk','pack','move','ground','watch'],chips=[['Making','Code'],['Packing','Docker build'],['Checking','Pipeline'],['Its home','AWS cloud'],['Watching','Monitoring']];
-let L='wide',W=1,H=1,links=[];
+let L='wide',W=1,H=1,links=[],room=[0,1];
+const measure=()=>{const f=s0.getBoundingClientRect().top,i=s0.querySelector('.intro').getBoundingClientRect().top-f;a=go.getBoundingClientRect().top-f;room=[nameEl.offsetTop+nameEl.offsetHeight+44,wide()?Math.min(i-14,a-56):i-14]},s0=document.querySelector('.hero');
 const draw=()=>{const S=spots[L];
   links=S.slice(1).map((b,i)=>{const a=S[i],u=(b[0]-a[0])/.866,v=(b[1]-a[1])/.5,al=(u+v)/2,mid=[a[0]+al*.866,a[1]+al*.5];return[a,mid,b]});
   const order=S.map((s,i)=>i).sort((a,b)=>S[a][1]-S[b][1]),at=i=>`transform="translate(${S[i]})"`;
@@ -520,13 +525,13 @@ const say={tech:[[1,'The code is ready'],[1.8,'Packing it into a container'],[2.
 let run=null,s=0,on=false,last=0;
 const start=()=>{run=0;go.disabled=true},press=()=>{if(calm){status.textContent=say[mode].slice(-1)[0][1];return}start()};
 const paint=(dt,t)=>{
-  const w=stage.clientWidth,h=stage.clientHeight,lay=w>820?'wide':'tall';if(lay!==L||!svg.firstChild||w!==W||h!==H){L=lay;W=w;H=h;svg.setAttribute('viewBox',`0 0 ${w} ${h}`);draw()}
+  const w=stage.clientWidth,h=stage.clientHeight,lay=w>820?'wide':'tall';if(lay!==L||!svg.firstChild||w!==W||h!==H||document.body.dataset.say!==mode){const same=lay===L&&svg.firstChild&&w===W&&h===H;L=lay;W=w;H=h;measure();if(!same){svg.setAttribute('viewBox',`0 0 ${w} ${h}`);draw()}}
   if(document.body.dataset.say!==mode){label();const f=svg.querySelector('.flip');f.style.animation='none';f.getBoundingClientRect();f.style.animation='';f.classList.add('play');if(run!==null||(s<.3&&!calm))start()}
   const goal=where();s=calm?goal:s+(goal-s)*Math.min(1,dt*7);if(Math.abs(goal-s)<.0005)s=goal;
   if(run!==null){run+=dt;if(s>.5||run>14.4){run=null;go.disabled=false;go.innerHTML='<span class="p">Follow it again</span><span class="t">Deploy again</span>'}else{const q=1+(run-1)*.3,m=run<1?'':say[mode].filter(a=>a[0]<=q).pop()[1];if(status.textContent!==m)status.textContent=m}}
   const p=run!==null?(run<1?5-4*ease(run):Math.min(5,1+(run-1)*.3)):s<1?5-4*span(s,.1,.95):s;
   // camera
-  const S=spots[L],b=box[L],W2=w>820,c=clamp(s,0,5),j=Math.min(4,Math.floor(c)),q=c-j,shot=i=>{if(i===0){const k=W2?Math.min(w*.92/b[2],h*.455/b[3]):Math.min(w*.97/b[2],h*.335/b[3]);return[b[0]+b[2]/2,b[1]+b[3]/2,k,w/2,h*(W2?.548:.488)]}const n=nodes[i-1],r=n.h*1.8,tall=n.h+n.top;return[S[i-1][0],S[i-1][1]+(n.h-n.top)/2,W2?Math.min(w*.46/(2*r),h*.66/tall):Math.min(w*.94/(2*r),h*.4/tall),w*(W2?.71:.5),h*(W2?.53:.28)]},A=shot(j),B=shot(j+1),v=A.map((a,i)=>i===2?a*Math.pow(B[2]/a,q):lerp(a,B[i],q));
+  const S=spots[L],b=box[L],W2=w>820,c=clamp(s,0,5),j=Math.min(4,Math.floor(c)),q=c-j,shot=i=>{if(i===0){const k=Math.max(.2,Math.min(w*(W2?.92:.97)/b[2],(room[1]-room[0])/b[3]));return[b[0]+b[2]/2,b[1]+b[3]/2,k,w/2,(room[0]+room[1])/2]}const n=nodes[i-1],r=n.h*1.8,tall=n.h+n.top;return[S[i-1][0],S[i-1][1]+(n.h-n.top)/2,W2?Math.min(w*.46/(2*r),h*.66/tall):Math.min(w*.94/(2*r),h*.4/tall),w*(W2?.71:.5),h*(W2?.53:.28)]},A=shot(j),B=shot(j+1),v=A.map((a,i)=>i===2?a*Math.pow(B[2]/a,q):lerp(a,B[i],q));
   svg.firstChild.setAttribute('transform',`translate(${v[3].toFixed(1)} ${v[4].toFixed(1)}) scale(${v[2].toFixed(4)}) translate(${(-v[0]).toFixed(1)} ${(-v[1]).toFixed(1)})`);
   const z=1-clamp(c);nameEl.style.transform=`translateY(${(-(1-z)*46).toFixed(1)}vh)`;nameEl.style.visibility=z<.02?'hidden':'';
   svg.querySelectorAll('.chip').forEach(a=>{a.setAttribute('transform',`translate(${a.dataset.x} ${a.dataset.y}) scale(${((W2?1:.86)/v[2]).toFixed(3)})`)});svg.classList.toggle('far',s>.35);
@@ -543,10 +548,11 @@ const paint=(dt,t)=>{
 const loop=ms=>{if(!on)return;const t=ms/1000,dt=Math.min(.05,t-last);last=t;if(stage.getBoundingClientRect().bottom>0)paint(dt,t);requestAnimationFrame(loop)};
 return{forced:/[?&]view=2d\b/.test(location.search),
   on(){if(on)return;on=true;document.body.classList.remove('is3d');go.onclick=press;run=null;go.disabled=false;s=where();W=0;paint(0,2);if(!window.__still){requestAnimationFrame(loop);if(!calm)setTimeout(()=>{if(on&&s<.3&&run===null)start()},1800)}},
+  refit(){W=0},
   off(){on=false;run=null;go.disabled=false;status.textContent='';document.body.classList.add('is3d')},
   test:{paint,set:v=>{s=v},run:v=>{run=v},on:()=>on}};
 })();
-FLAT.on();
+FLAT.on();document.fonts?.ready.then(()=>FLAT.refit());
 </script>
 <script src="three.min.js"></script>
 <script>
@@ -634,7 +640,7 @@ const towers=[[3.9,-3.6,3.6],[5.4,-3.6,4.4],[6.9,-3.6,4.4],[8.4,-3.6,3.6],[4.6,-
 const pad=group(6.6,0,2.7);cyl(1.45,1.55,.3,28,M('ink'),0,.15,0,pad);const ringM=new THREE.MeshBasicMaterial({color:0x1fd67a}),ring=new THREE.Mesh(new THREE.TorusGeometry(1.25,.06,8,40),ringM);ring.rotation.x=Math.PI/2;ring.position.y=.33;pad.add(ring);
 
 // the cloud, with data moving between it and the racks
-const cloud=group(6.2,8,-3);[[0,0,0,1.15],[1.2,-.2,.1,.85],[-1.2,-.25,.1,.8],[.5,.5,-.2,.8],[2.1,-.4,0,.5],[-2,-.45,0,.45]].forEach(([x,y,z,r])=>add(new THREE.IcosahedronGeometry(r,1),M('white',{flatShading:true}),x,y,z,cloud));
+const cloud=group(6.2,6.2,-3.4);[[0,0,0,1.15],[1.2,-.2,.1,.85],[-1.2,-.25,.1,.8],[.5,.5,-.2,.8],[2.1,-.4,0,.5],[-2,-.45,0,.45]].forEach(([x,y,z,r])=>add(new THREE.IcosahedronGeometry(r,1),M('white',{flatShading:true}),x,y,z,cloud));
 const bitG=new THREE.BoxGeometry(.16,.28,.16),bitM=[0x0b6bff,0x18b866,0xffc629].map(c=>new THREE.MeshBasicMaterial({color:c}));
 const bits=Array.from({length:16},(_,i)=>{const m=new THREE.Mesh(bitG,bitM[i%3]);into.add(m);return{m,x:4+(i%4)*1.5,z:-3.2-(i%2)*.7,o:i*.37%1,up:i%2?1:-1}});
 
@@ -775,7 +781,7 @@ into=worldT;
 
 // camera at each stop: target, direction, radius that must fit
 const shotsP=[[V(0,3.1,0),V(0,.42,1),15.4],[V(0,2.2,5.6),V(.1,.3,1),4.7],[V(0,2,5.6),V(-.12,.36,1),4.7],[V(0,2.6,5.4),V(.1,.28,1),5],[V(0,2.7,5.3),V(-.1,.3,1),5.2],[V(0,2.5,5.4),V(.08,.3,1),5]];
-const shotsT=[[V(1.4,1.2,1),V(.24,.6,1),16.4],[V(-8.9,1.9,-.7),V(-.28,.34,1),4.5],[V(-5.4,1.7,2.4),V(.42,.42,1),4],[V(.1,1.9,2.4),V(-.42,.42,1),4.9],[V(6.3,2.7,-.6),V(.42,.46,1),5.9],[V(12,2.5,-1.6),V(-.34,.28,1),5.2]];
+const shotsT=[[V(1.4,1.2,1),V(.24,.6,1),17.2],[V(-8.9,1.9,-.7),V(-.28,.34,1),4.5],[V(-5.4,1.7,2.4),V(.42,.42,1),4],[V(.1,1.9,2.4),V(-.42,.42,1),4.9],[V(6.3,2.7,-.6),V(.42,.46,1),5.9],[V(12,2.5,-1.6),V(-.34,.28,1),5.2]];
 
 // day and night
 let night=null;const theme=()=>{const n=root.dataset.theme?root.dataset.theme==='dark':mq.matches;if(n===night)return;night=n;amb.intensity=n?.5:.66;amb.color.set(n?0x9fdcff:0xffffff);amb.groundColor.set(n?0x1d5468:0xc4e4ee);sun.color.set(n?0xa9d4ff:0xffffff);sun.intensity=n?.4:.56};
@@ -791,7 +797,7 @@ const where=()=>{const y=line(),m=secs.map(s=>mark(s));m[0]=secs[0].getBoundingC
 
 // labels over the model
 const pinsAt=(list,mode)=>list.map(([t,id,v])=>{const a=document.createElement('a');a.className='pin';a.hidden=true;a.href='#'+id;a.textContent=t;a.onclick=e=>{e.preventDefault();scrollTo({top:scrollY+mark(document.getElementById(id))-line(),behavior:calm?'auto':'smooth'})};stage.append(a);return{a,v,mode}});
-const pins=pinsAt([['Code','desk',V(-9.4,3.9,-3)],['Docker','pack',V(-5.6,3.7,2.7)],['Pipeline','move',V(.1,4.6,2.7)],['Cloud servers','ground',V(5.4,5.2,-3.6)],['Monitoring','watch',V(12.7,4.9,-2.9)]],'tech').concat(pinsAt([['Pieces','desk',1],['Box','pack',2],['Checks','move',3],['Home','ground',4],['People','watch',5]].map(([t,id,n])=>[t,id,n]),'plain'));
+const pins=pinsAt([['Code','desk',V(-9.4,3.9,-3)],['Docker','pack',V(-5.6,3.45,3.6)],['Pipeline','move',V(.1,4.6,2.7)],['Cloud servers','ground',V(5.6,4.4,-3.6)],['Monitoring','watch',V(12.7,4.9,-2.9)]],'tech').concat(pinsAt([['Pieces','desk',1],['Box','pack',2],['Checks','move',3],['Home','ground',4],['People','watch',5]].map(([t,id,n])=>[t,id,n]),'plain'));
 
 // one app going through the whole pipeline
 let mode=document.body.dataset.say,swap=calm?1:0,run=null;const go=document.getElementById('go'),status=document.getElementById('status');
@@ -827,7 +833,7 @@ const frame=(t,dt)=>{
   // racks grow out of the plan, then their lights come on
   towers.forEach(o=>{const g=span(p,3.2+o.i*.08,3.5+o.i*.08);o.g.scale.y=Math.max(.002,g);o.g.visible=g>.004;o.l.visible=g<.98;const on=p>3.8&&g>.9,m=on?o.on[calm?0:Math.floor(t*2.2+o.i*.4)%3]:o.off;if(o.m.map!==m)o.m.map=m;const e=on?(night?.8:.3):0;if(o.e!==e||(e&&o.m.emissiveMap!==m)){if(!!o.e!==!!e)o.m.needsUpdate=true;o.e=e;o.m.emissiveMap=e?m:null;o.m.emissive.setScalar(e)}});
   const live=span(p,3.8,4.2);ring.scale.setScalar(.25+.75*live+.04*Math.sin(t*3));if(boxed&&p>3.8&&!calm)crate.position.y+=.12*Math.sin(t*1.8);
-  bits.forEach(o=>{const k=(t*.28+o.o)%1;o.m.visible=live>.5;o.m.position.set(o.x,lerp(4.7,7.4,o.up>0?k:1-k),o.z)});
+  bits.forEach(o=>{const k=(t*.28+o.o)%1;o.m.visible=live>.5;o.m.position.set(o.x,lerp(4.5,5.6,o.up>0?k:1-k),o.z)});
   cables.forEach(c=>c.b.forEach(o=>{o.m.visible=live>.5;o.m.position.copy(c.c.getPointAt((t*.22+o.o)%1))}));
   // people arrive
   users.forEach(b=>{const k=span(p,3.9+b.i*.1,4.6+b.i*.08);b.g.visible=k>.01;b.g.scale.setScalar(Math.max(.01,k));b.g.position.y=.5+.16*Math.sin(t*1.3+b.i*1.4)-1.5*(1-k);b.dots.forEach(o=>{o.m.visible=k>.95;o.m.position.copy(b.cv.getPoint((t*.35+o.o+b.i*.17)%1))})});
@@ -840,7 +846,7 @@ const frame=(t,dt)=>{
   // life
   belts.forEach(b=>b.offset.x=-t*.7%1);fan.rotation.y=t*9;
   steam.forEach((o,i)=>{const k=(t*.35+i/2)%1;o.position.y=1.6+k*.9;o.scale.setScalar(.5+k*.8);o.visible=k<.92});
-  cloud.position.x=6.2+.3*Math.sin(t*.3);cloud.position.y=8+.12*Math.sin(t*.7);
+  cloud.position.x=6.2+.3*Math.sin(t*.3);cloud.position.y=6.2+.12*Math.sin(t*.7);
   drones.forEach(o=>{const k=t*.45+o.i*Math.PI;o.g.position.set(11.2+3*Math.cos(k),5.7+o.i*.6+.2*Math.sin(t*2+o.i),.2+1.6*Math.sin(k));o.g.rotation.y=.5*Math.sin(k);o.p.forEach(q=>q.rotation.y=t*22)});
 
   }
@@ -850,12 +856,12 @@ const frame=(t,dt)=>{
   px+=(mx-px)*Math.min(1,dt*3);py+=(my-py)*Math.min(1,dt*3);
   const target=V(0,0,0).lerpVectors(A[0],D[0],q),dir=V(0,0,0).lerpVectors(A[1],D[1],q),rad=lerp(A[2],D[2],q);
   dir.applyAxisAngle(V(0,1,0),-px*.35+(calm?0:z*.08*Math.sin(t*.25)));dir.y+=py*.12;dir.normalize();
-  const fx=wide?lerp(.62,.98,z):1,fy=wide?lerp(.98,1.04,z):lerp(.44,.5,z),cx=wide?lerp(.7,plain?.53:.5,z):.5,cy=wide?lerp(.5,.535,z):lerp(.27,.49,z);
+  const fx=wide?lerp(.62,.98,z):1,fy=wide?lerp(.98,1.04,z):lerp(.44,.5,z),cx=wide?lerp(.7,plain?.53:.5,z):.5,cy=wide?lerp(.5,plain?.545:.6,z):lerp(.27,.49,z);
   nameEl.style.transform=`translateY(${(-(1-z)*46).toFixed(1)}vh)`;nameEl.style.visibility=z<.02?'hidden':'';
   const lift=!wide?1:1,dist=rad*lift/(Math.tan(Math.PI/12)*Math.min(cam.aspect*fx*(wide?1:lerp(1.12,.98,z)),fy*1.25));
   cam.position.copy(target).addScaledVector(dir,dist);cam.far=dist+80;cam.lookAt(target);cam.setViewOffset(w,h,(.5-cx)*w,(.5-cy)*h,w,h);cam.updateMatrixWorld();
   const near=s<.35;stage.classList.toggle('away',!near);
-  pins.forEach(o=>{o.a.hidden=o.mode!==mode});if(near)pins.forEach(o=>{if(o.a.hidden)return;if(o.mode==='plain'){const h=[0,3.2,3.2,4.7,4.6,5.7][o.v];tmp.copy(polar(o.v,0,h,6)).applyMatrix4(worldP.matrixWorld);o.a.style.zIndex=tmp.z>0?2:1;o.a.style.visibility=tmp.z>-2?'':'hidden'}else tmp.copy(o.v);tmp.project(cam);const b=o.a.offsetWidth/2,x=clamp((tmp.x*.5+.5)*w,b+6,w-b-6);o.a.style.transform=`translate(${(x-b).toFixed(1)}px,${((-tmp.y*.5+.5)*h-o.a.offsetHeight-16).toFixed(1)}px)`});
+  pins.forEach(o=>{o.a.hidden=o.mode!==mode});if(near)pins.forEach(o=>{if(o.a.hidden)return;if(o.mode==='plain'){const h=[0,3.2,3.2,4.7,4.6,5.7][o.v];tmp.copy(polar(o.v,0,h,6)).applyMatrix4(worldP.matrixWorld);o.a.style.zIndex=tmp.z>0?2:1;o.a.style.visibility=tmp.z>-2?'':'hidden'}else tmp.copy(o.v);tmp.project(cam);const b=o.a.offsetWidth/2,x=clamp((tmp.x*.5+.5)*w,b+6,w-b-6);o.a.style.transform=`translate(${(x-b).toFixed(1)}px,${Math.max((-tmp.y*.5+.5)*h-o.a.offsetHeight-16,nameEl.offsetTop+nameEl.offsetHeight+4).toFixed(1)}px)`});
   R.render(scene,cam);
   if(!shows3d&&!R.getContext().isContextLost())take();
 };
