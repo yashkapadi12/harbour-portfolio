@@ -1,6 +1,6 @@
-# Harbour portfolio
+# Yash Kapadi: DevOps portfolio
 
-Yash Kapadi's portfolio: a DevOps pipeline shown as a small 3D harbour. Scroll to follow one app from a desk, into a container, along a crane, onto servers and under a lighthouse.
+A DevOps pipeline as an animated 3D model. Scroll to follow one app from a laptop, through a Docker build, Jenkins build, test and deploy gates, onto cloud servers and up on a monitoring wall.
 
 The "Plain words / Tech words" switch changes the descriptions for non-technical readers and engineers.
 
@@ -14,4 +14,4 @@ Everything is in `index.html`. Work history and skills are the `jobs` and `yard`
 
 ## Deploy
 
-Import the repository in Vercel with the framework preset "Other" and no build command. Each push to `main` goes live.
+Vercel deploys every push to `main`. The framework preset is "Other" with no build command.
