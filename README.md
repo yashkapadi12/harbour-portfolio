@@ -5,6 +5,8 @@ One app's journey, told in two animated 3D worlds. The button at the top switche
 - **Simple:** a developer at his desk makes an app, packs it in a box, has it checked, takes it by bike and hands it to a customer at the door.
 - **Technical:** the same person codes at his desk, carries the code to a Docker build, walks it through the Jenkins gates, puts it on the cloud servers and sits down at the monitoring wall.
 
+The sky and the 3D light follow one working day: sunrise while the code is written, daylight while it is packed and tested, sunset for the ride and dusk for the delivery. The hours are the `H` (light theme) and `N` (dark theme) lists in the `SKY` script, and the matching lamps are in `DAY`.
+
 ## Run it
 
 Serve the folder with any static server, for example `python3 -m http.server`, and open the address it prints. There is no build step.
