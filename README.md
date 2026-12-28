@@ -19,6 +19,7 @@ The first screen starts as an animated SVG diagram. The Three.js view replaces i
 
 - `index.html`: the whole site. Work history and tools are the `jobs` and `yard` lists; each line holds the plain and the technical wording.
 - `cv.html` and `Yash-Kapadi-CV.pdf`: the CV. After editing `cv.html`, print it to PDF again.
+- `shop.jpg` and `shop-m.jpg`: the demo shop shown on the cloud in the Technical view. The shop and its products are made up. If the files are missing, a drawn page is shown instead.
 - `three.min.js`: Three.js r128 (MIT licence), served from this site.
 
 ## Deploy

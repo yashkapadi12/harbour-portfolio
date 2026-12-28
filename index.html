@@ -92,6 +92,7 @@ body.is3d #flat,body.is3d .in2,body:not(.is3d) .in3{display:none!important}body.
 .move .spin{animation:spin .7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.move .ped{animation:ped .7s ease-in-out infinite}@keyframes ped{50%{transform:translateY(-4px)}}
 .pist{animation:none}.work .pist{animation:pist .7s ease-in-out infinite}@keyframes pist{50%{transform:translateY(13px)}}
 .puff{animation:puff 7s ease-in-out infinite}@keyframes puff{50%{transform:translate(9px,-5px)}}
+.read{animation:read 19s ease-in-out infinite}@keyframes read{0%,13%{transform:none}26%,45%{transform:translateY(-510px)}58%,76%{transform:translateY(-1275px)}92%,100%{transform:none}}
 .rise{opacity:0;stroke:#8aa4ff;stroke-width:5;stroke-dasharray:2 14;animation:flow 1s linear infinite}.live .rise{opacity:1}
 .wave{opacity:.3}.live .wave{opacity:1;animation:wave 2.8s linear infinite}@keyframes wave{from{transform:translateX(0)}to{transform:translateX(-84px)}}
 .bar{transform-box:fill-box;transform-origin:50% 100%}.live .bar{animation:bar 2.2s ease-in-out infinite}@keyframes bar{50%{transform:scaleY(.45)}}
@@ -259,55 +260,44 @@ a.proof{min-height:44px;padding-bottom:4px}a.proof span{text-decoration:underlin
 </div></section>
 
 <style>
-#skills{position:relative;z-index:5;border-radius:clamp(26px,4vw,56px) clamp(26px,4vw,56px) 0 0;margin-top:-40px;background:#171c40;color:#eef1fd;padding-block:clamp(56px,8vw,104px) 0}
-:root[data-theme=dark] #skills{background:#0f1334}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #skills{background:#0f1334}}
-#skills .lead{margin-top:14px;font-size:19px}
-.plat{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:0 clamp(24px,4vw,64px)}
-.isoside{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;order:2}
-/* an isometric platform; each layer is a plate with keycaps on it */
-.iso{--S:min(330px,25vw,40vh);position:relative;width:var(--S);height:var(--S);transform-style:preserve-3d;transform:translateY(calc(var(--S)*.66)) rotateX(56deg) rotateZ(-46deg)}
-.lay{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.9,.25,1.15)}
-.plate,.cap{position:absolute;transform-style:preserve-3d;transition:background-color .5s,border-color .5s,transform .35s}
-.plate::before,.plate::after,.cap::before,.cap::after{content:"";position:absolute;transform-origin:0 0;background:inherit;transition:filter .5s}
-.plate::before,.cap::before{left:-1px;right:-1px;top:100%;height:var(--h);transform:rotateX(-90deg);filter:brightness(.72)}
-.plate::after,.cap::after{left:0;top:-1px;bottom:-1px;width:var(--h);transform:rotateY(90deg);filter:brightness(.5)}
-.plate{--h:14px;inset:0;background:#3b4682;border:1px solid #6d79bb;transform:translateZ(14px)}
-.cap{--h:calc(var(--S)*.075);background:var(--k);color:var(--on);display:grid;place-items:center;font:700 calc(var(--S)*.062)/1 "Funnel Display","Segoe UI",sans-serif;border:1px solid rgba(255,255,255,.35);transform:translateZ(calc(14px + var(--h)));cursor:default}
-.lay.ghost .plate,.lay.ghost .cap{background:rgba(59,70,130,.10);border:1px dashed #6d79bb;color:transparent}
-.lay.ghost ::before,.lay.ghost ::after{opacity:0}
-.lay.now .plate{background:#5663a6;border-color:#c5cdf6}
-.lay.now .cap{animation:tap 3.6s infinite;animation-delay:var(--d)}
-@keyframes tap{0%,12%,100%{transform:translateZ(calc(14px + var(--h)))}6%{transform:translateZ(calc(14px + var(--h)*.35))}}
-.lay .cap.up{animation:none;transform:translateZ(calc(14px + var(--h)*2.3));border-color:#fff}
-.lay.soon:not(.ghost) .cap{background:#232a59;border:2px dashed #ffb545;color:#ffb545}
-.lay.soon:not(.ghost) .plate{background:#2c3569;border:2px dashed #9aa6dc}
-/* the list */
-.areas{padding-top:4vh}
-.area{min-height:58vh;padding:6vh 0;display:flex;flex-direction:column;justify-content:center}
-.area h3{font-size:clamp(22px,2vw,27px);display:flex;align-items:center;gap:12px;margin-bottom:10px}
-.area h3::before{content:"";width:16px;height:16px;background:var(--k);border-radius:4px}
-.area.soon h3::before{background:none;border:2px dashed #ffb545}
-.area ul{list-style:none;margin:0;padding:0}
-.area li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 20px;align-items:center;padding:13px 0;border-bottom:1px solid #4d5997;transition:padding .3s,border-color .3s}
-.area li b{font:700 clamp(23px,2.5vw,35px)/1.08 "Funnel Display","Segoe UI",sans-serif;color:#aeb7e2;transition:color .35s}
-.area li span{color:#cdd4f1}
-.area.now li b{color:#fff}
-.area li.up{padding-left:14px;border-color:var(--k)}
-@media(max-width:900px){
- .plat{grid-template-columns:minmax(0,1fr)}
- .isoside{order:0;z-index:2;height:47vh;height:47svh;background:inherit;margin:0 calc(-1*max(5vw,16px));background:#171c40;border-bottom:1px solid #4d5997;overflow:hidden}
- .iso{--S:min(41vw,21vh,195px);transform:translateY(calc(var(--S)*.66)) rotateX(56deg) rotateZ(-46deg)}
- .area{min-height:0;padding:34px 0}.area:last-child{padding-bottom:20vh}
- :root[data-theme=dark] .isoside{background:#0f1334}
-}
-@media(max-width:900px) and (prefers-color-scheme:dark){:root:not([data-theme=light]) .isoside{background:#0f1334}}
-@media(max-width:480px){.area li{grid-template-columns:minmax(0,1fr)}}
+#skills{position:relative;z-index:5;border-radius:clamp(26px,4vw,56px) clamp(26px,4vw,56px) 0 0;margin-top:-40px;color:#eef1fd;padding-bottom:clamp(110px,12vw,170px);background:radial-gradient(60% 42% at 88% 0,rgba(140,111,200,.34),transparent),#141a45}
+:root[data-theme=dark] #skills{background:radial-gradient(60% 42% at 88% 0,rgba(140,111,200,.28),transparent),#0f1334}
+#skills .lead{margin-top:14px;font-size:19px;color:#cdd4f1}
+.stack{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:46px}
+.area{grid-column:span 5;border-radius:30px;padding:clamp(20px,2.2vw,32px);background:rgba(255,255,255,.055);border:1px solid rgba(200,208,245,.14);display:flex;flex-direction:column;gap:22px}
+.area:nth-child(1),.area:nth-child(4){grid-column:span 7}
+.area:nth-child(1){grid-row:span 2;background:linear-gradient(155deg,#33439f,#262e6b 60%,#4c3f86)}
+.area:nth-child(5){background:none;border:1.5px dashed rgba(255,181,69,.6)}
+.area h3{font-size:clamp(24px,2.1vw,30px);letter-spacing:-.03em;font-weight:500}
+.area ul{list-style:none;margin:auto 0 0;padding:0;display:grid;gap:0 28px}
+.area:nth-child(1) ul,.area:nth-child(4) ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+.area li{display:flex;flex-wrap:wrap;gap:0 14px;justify-content:space-between;align-items:baseline;padding:11px 0;border-top:1px solid rgba(200,208,245,.16)}
+.area li b{font:600 18px/1.35 "Funnel Display","Segoe UI",sans-serif}.area li span{font-size:16px;color:#cdd4f1}
+.area:nth-child(1) li b{display:block;width:100%}.area:nth-child(1) .pic{flex:1;display:grid;align-items:center}
+.area li b{transition:color .2s}.area li.up b{color:#ffc572}
+.pic{min-height:0}.pic,.pic *{box-sizing:border-box}
+/* cloud: how a visit reaches the app */
+.net{width:100%;height:auto;display:block;margin:auto 0;overflow:visible}
+.net .vp{fill:rgba(15,19,52,.32);stroke:#b9c5ff;stroke-width:1.5;stroke-dasharray:6 6}
+.net path{fill:none;stroke:rgba(255,255,255,.28);stroke-width:2}.net path.dot{stroke:#ffc572;stroke-width:6;stroke-linecap:round;stroke-dasharray:.1 60;animation:hop 2.6s linear infinite}@keyframes hop{to{stroke-dashoffset:-60.1}}
+.net rect.n{fill:#f6f7fe;transition:fill .2s}.net g.up rect.n{fill:#ffc572}.net text{font:600 20px "Funnel Display","Segoe UI",sans-serif;fill:#171c40;text-anchor:middle}.net text.v{fill:#cdd4f1;text-anchor:start;font-weight:500;font-size:18px}
+/* code and image layers */
+.code2{font:500 14.5px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:0;background:rgba(10,13,38,.55);border-radius:18px;padding:16px 18px;white-space:pre;overflow:hidden;color:#dfe4fb}.code2 i{font-style:normal;color:#a9bbff}.code2 u{text-decoration:none;color:#8cebc6}.code2 s{text-decoration:none;color:#ffc572}
+.code2 .add{display:block;animation:line 7s infinite;animation-delay:calc(var(--n)*.35s)}@keyframes line{0%{opacity:.15}7%,100%{opacity:1}}
+/* pipeline */
+.pipe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pipe div{background:rgba(10,13,38,.55);border-radius:16px;padding:13px 14px;font:600 16px/1.2 "Funnel Display","Segoe UI",sans-serif}
+.pipe div::after{content:"";display:block;height:5px;border-radius:9px;margin-top:12px;background:linear-gradient(#63e0b2,#63e0b2) 0/0 100% no-repeat rgba(255,255,255,.14);animation:fillp 6s infinite;animation-delay:calc(var(--n)*1s)}@keyframes fillp{0%{background-size:0 100%}16%,100%{background-size:100% 100%}}
+/* languages */
+.langs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.langs .code2{padding:12px 16px;border-radius:14px;text-overflow:ellipsis}
+/* readings */
+.read2{width:100%;height:92px;display:block}.read2 path{fill:none;vector-effect:non-scaling-stroke}.read2 .g{stroke:rgba(255,255,255,.14)}.read2 .l{stroke:#ffc572;stroke-width:3;stroke-dasharray:620;animation:draw 7s ease-in-out infinite}@keyframes draw{0%{stroke-dashoffset:620}45%,100%{stroke-dashoffset:0}}
+@media(max-width:1000px){.stack{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:30px}.area:nth-child(n){grid-column:auto;grid-row:auto;border-radius:26px}}
+@media(max-width:560px){.area:nth-child(1) ul,.area:nth-child(4) ul{grid-template-columns:minmax(0,1fr)}.area:nth-child(1) li b{width:auto}.code2{font-size:13px;padding:14px}.langs{grid-template-columns:minmax(0,1fr)}.net text{font-size:23px}.net text.v{font-size:21px}.pipe div{padding:11px;font-size:15px}}
 </style>
 <section class="band" id="skills"><div class="wrap">
   <h2>The tools I run</h2>
-  <p class="lead"><span class="p">They build on each other, layer by layer. Scroll to put the platform together.</span><span class="t">The stack I work with, by area.</span></p>
-  <div class="plat"><div class="isoside" aria-hidden="true"><div class="iso" id="iso"></div></div><div class="areas" id="yard"></div></div>
+  <p class="lead"><span class="p">What I use, and what each one does for your app.</span><span class="t">The stack I work with, by area.</span></p>
+  <div class="stack" id="yard"></div>
 </div></section>
 
 <style>
@@ -409,10 +399,6 @@ h2{font-size:clamp(40px,5.6vw,80px);letter-spacing:-.04em;line-height:1}
 .graph .g{stroke:rgba(255,255,255,.16)}.graph .lim{stroke:#ffb545}.graph .ln{stroke:#fff;stroke-width:3}
 .proof{padding-top:20px}.proof .ok{background:#258a6a}@media(hover:hover){a.proof:hover span{color:light-dark(#3557e0,#a9bbff)}}
 .code{background:var(--ground);color:var(--ink);font-weight:600;transition:background-color .25s,color .25s}.code:hover{background:light-dark(#171c40,#fff);color:light-dark(#fff,#171c40)}
-/* skills: night */
-#skills,:root[data-theme=dark] #skills{background:#141a45}#skills .lead{color:#cdd4f1}.area li{border-color:rgba(200,208,245,.18)}
-.area li b{font-weight:500;letter-spacing:-.02em}.area h3{font-size:18px;font-family:"Funnel Sans","Segoe UI",sans-serif;font-weight:600}.area h3::before{width:12px;height:12px;border-radius:50%}
-.cap{font-weight:600}
 /* services: first light */
 .svcs{margin-top:44px;border-bottom:1px solid var(--hair)}
 .svcs li{border-top:1px solid var(--hair);border-radius:0;padding-block:30px;background:linear-gradient(90deg,light-dark(#ffe2c8,#4a3f78),light-dark(#e3e9ff,#2c3a86)) no-repeat 0 100%/100% 0;transition:background-size .35s cubic-bezier(.2,.8,.2,1)}
@@ -428,7 +414,6 @@ h2{font-size:clamp(40px,5.6vw,80px);letter-spacing:-.04em;line-height:1}
 .key.hit{background:#ffc572}#copy{background:light-dark(#171c40,#4169f5)}@media(hover:hover){#copy:hover{background:#3557e0}}
 .ways>*{background:light-dark(rgba(255,255,255,.62),rgba(28,35,80,.6));border-radius:22px}.ways b,.cvs a{font-weight:600}
 @media(hover:hover){.ways>*:hover{background:light-dark(#fff,#fff);color:#171c40}.mail:hover,.foot a:hover{color:light-dark(#2745bd,#ffdcb0)}}
-@media(max-width:900px){#skills .isoside,:root[data-theme=dark] #skills .isoside{background:#141a45;border-color:rgba(200,208,245,.18)}}
 @media(max-width:820px){
  .stage{background:radial-gradient(ellipse 120vw 72vw at var(--gx,50%) calc(var(--gy,60%) - 2%),color-mix(in srgb,var(--glow) calc(var(--gs,1)*100%),transparent) 0,color-mix(in srgb,var(--mid,#d0679f) 62%,transparent) 38%,transparent 78%),linear-gradient(var(--top,#1d2560),var(--bot,#434e9c))}
  #name{font-size:min(16.4vw,96px);margin-bottom:10px}.hero .intro{width:100%}.hero .intro p{font-size:17px;max-width:none}
@@ -491,27 +476,17 @@ const two=(p,t)=>`<span class="p">${p}</span><span class="t">${t}</span>`;
 document.getElementById('jobs').innerHTML=jobs.map(([r,c,d,k,l],i)=>`${i?'<div class="gap"></div>':''}<i class="mark"></i><article class="job"><div class="card"><header><h3>${r}</h3><p class="at">${c}</p><p>${d}</p></header><ul>${l.map(x=>`<li>${two(...x)}</li>`).join('')}</ul><p class="tools">${k.map(t=>`<span>${t}</span>`).join('')}</p></div></article>`).join('')+'<div class="tail"></div>';
 const faces='<i class="b"></i><i class="l"></i><i class="r"></i><i class="u"></i><i class="d"></i>',years=['2026 to now','2025 to 2026','2025','2024','2022 to 2024'];
 document.getElementById('rack3').innerHTML=`<div class="cu slab" style="top:0">${faces}<i class="f"></i></div>`+jobs.map(([r,c],i)=>`<button class="cu unit" data-i="${i}" style="top:calc(22px + var(--U)*${i})" aria-label="Go to ${r}, ${c}">${faces}<i class="f"><b>${c}<small>${years[i]}</small></b><em></em></i></button>`).join('')+`<div class="cu slab" style="top:calc(24px + var(--U)*5)">${faces}<i class="f"></i></div>`;
-const paintK=[['#4169f5','#fff'],['#35b58a','#171c40'],['#ffb545','#171c40'],['#eef1fd','#171c40'],['#ffb545','#ffb545']];
-document.getElementById('yard').innerHTML=yard.map(([h,b],i)=>`<div class="area ${i===4?'soon':''}" style="--k:${paintK[i][0]}"><h3>${h}</h3><ul>${b.map(([n,p,t],j)=>`<li data-c="${i}-${j}"><b>${n}</b>${two(p,t)}</li>`).join('')}</ul></div>`).join('');
-// keycaps are laid out in rows on each plate
-document.getElementById('iso').innerHTML=yard.map(([h,b],i)=>{const cols=b.length>4?3:b.length===3?1:b.length===2?1:2,rows=Math.ceil(b.length/cols),pad=7,gap=4,w=(100-2*pad-gap*(cols-1))/cols,hh=(100-2*pad-gap*(rows-1))/rows;
-  return`<div class="lay ghost ${i===4?'soon':''}" style="--k:${paintK[i][0]};--on:${paintK[i][1]}"><div class="plate"></div>${b.map((x,j)=>`<div class="cap" data-c="${i}-${j}" style="--d:${j*.28}s;left:${pad+(j%cols)*(w+gap)}%;top:${pad+(j/cols|0)*(hh+gap)}%;width:${w}%;height:${hh}%">${x[3]}</div>`).join('')}</div>`}).join('');
-
-// ---------- the platform that builds itself ----------
-{const sec=document.getElementById('skills'),iso=document.getElementById('iso'),areas=[...sec.querySelectorAll('.area')],lays=[...iso.querySelectorAll('.lay')],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let on=false,spin=-58,mx=0,was=-1;
-const step=()=>{if(!on)return;const line=innerWidth>900?innerHeight*.58:innerHeight*.72;let at=-1;areas.forEach((a,i)=>{if(a.getBoundingClientRect().top<line-40)at=i});
-  if(at!==was){was=at;const S=iso.offsetWidth;lays.forEach((l,i)=>{const built=still||i<=at;l.classList.toggle('ghost',!built);l.classList.toggle('now',i===at&&!still);
-    l.style.transform=`translateZ(${(S*.27*(i-(at>=0&&i>at&&!still?-.35:0))).toFixed(0)}px)`});areas.forEach((a,i)=>a.classList.toggle('now',i===at||still))}
-  const b=sec.getBoundingClientRect(),k=Math.min(1,Math.max(0,-b.top/(b.height-innerHeight))),want=still?-46:-60+30*k+mx*10;spin+=(want-spin)*.08;
-  iso.style.transform=`translateY(calc(var(--S)*.66)) rotateX(56deg) rotateZ(${spin.toFixed(2)}deg)`;requestAnimationFrame(step)};
-new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!on){on=true;step()}on=v}).observe(sec);
-addEventListener('resize',()=>was=-2);
-addEventListener('pointermove',e=>{if(e.pointerType==='mouse')mx=e.clientX/innerWidth-.5},{passive:true});
-// pointing at a tool lifts its key, and the other way round
-sec.addEventListener('pointerover',e=>{const c=e.target.closest?.('[data-c]')?.dataset.c;sec.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('up',x.dataset.c===c))});
-sec.addEventListener('pointerleave',()=>sec.querySelectorAll('.up').forEach(x=>x.classList.remove('up')));
-}
+const node=(x,y,w,t,c)=>`<g data-c="0-${c}"><rect class="n" x="${x-w/2}" y="${y-24}" width="${w}" height="48" rx="15"/><text x="${x}" y="${y+7}">${t}</text></g>`,ways=['M58 170H176V62H214','M58 170H372V110','M372 110V230','M372 110H540V170','M372 230H540V170'];
+const pics=[
+`<svg class="net" viewBox="0 0 640 300" aria-hidden="true"><rect class="vp" x="296" y="22" width="336" height="262" rx="22"/><text class="v" x="316" y="54">VPC</text>${ways.map(d=>`<path d="${d}"/>`).join('')}${ways.map((d,i)=>`<path class="dot" d="${d}" style="animation-delay:-${i*.5}s"/>`).join('')}${node(64,170,116,'Route53',5)}${node(214,62,132,'CloudFront',2)}${node(372,110,92,'EC2',0)}${node(372,230,92,'ECS',1)}${node(552,170,92,'RDS',3)}</svg>`,
+`<pre class="code2" aria-hidden="true"><span class="add" style="--n:0"><i>resource</i> <u>"aws_instance"</u> <u>"web"</u> {</span><span class="add" style="--n:1">  ami           = var.ami_id</span><span class="add" style="--n:2">  instance_type = <u>"t3.micro"</u></span><span class="add" style="--n:3">}</span><span class="add" style="--n:5"><s>$</s> docker build -t app:v1 .</span></pre>`,
+`<div class="pipe" aria-hidden="true">${['Build','Test','Deploy'].map((t,i)=>`<div style="--n:${i}">${t}</div>`).join('')}</div>`,
+`<div class="langs" aria-hidden="true">${['<s>$</s> systemctl status nginx','<i>def</i> test_login(driver):','<i>@GetMapping</i>(<u>"/orders"</u>)','&lt;<i>Dashboard</i> user={user} /&gt;'].map(t=>`<pre class="code2">${t}</pre>`).join('')}</div>`,
+`<svg class="read2" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path class="g" d="M0 1H400M0 30H400M0 60H400M0 89H400"/><path class="l" d="M0 66C30 60 40 74 66 62S104 30 130 40 170 70 200 56 236 16 266 24 306 52 330 40 372 18 400 14"/></svg>`];
+document.getElementById('yard').innerHTML=yard.map(([h,b],i)=>`<article class="area"><h3>${h}</h3><div class="pic">${pics[i]}</div><ul>${b.map(([n,p,t],j)=>`<li data-c="${i}-${j}"><b>${n}</b>${two(p,t)}</li>`).join('')}</ul></article>`).join('');
+// pointing at a tool lights it up in the picture, and the other way round
+{const sec=document.getElementById('yard'),mark=c=>sec.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('up',x.dataset.c===c));
+sec.addEventListener('pointerover',e=>mark(e.target.closest?.('[data-c]')?.dataset.c));sec.addEventListener('pointerleave',()=>mark())}
 // ---------- progress line, current menu item, contact keyboard ----------
 {const bar=document.getElementById('bar'),links=[...document.querySelectorAll('.top nav a')],kb=document.getElementById('kb'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let busy=false;
 const upd=()=>{busy=false;bar.style.transform=`scaleX(${scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)})`;
@@ -609,7 +584,7 @@ const rider=`<ellipse cx="0" cy="1" rx="42" ry="6" fill="#0f1334" opacity=".2"/>
 const sitter=`<path d="M0-6v-14M-15 0l15-7 15 7M0-7v9" stroke="#262d5a" stroke-width="3.600" stroke-linecap="round" fill="none"/><rect x="-17" y="-26" width="34" height="8" rx="4" fill="#3b457f"/>${limb('M-15-49l-7 14 8-6','#e8962a',6.5)}${limb('M15-49l7 14-8-6','#e8962a',6.5)}<path d="M-15-52q15-9 30 0l-1 28h-28z" fill="#ffb545"/><circle cy="-65" r="9.500" fill="#1d1512"/><path d="M-10.500-65a10.500 10.500 0 0 1 21 0" fill="none" stroke="#4169f5" stroke-width="3"/><rect x="-13" y="-68" width="5" height="9" rx="2.500" fill="#4169f5"/><rect x="8" y="-68" width="5" height="9" rx="2.500" fill="#4169f5"/><rect x="-13" y="-46" width="26" height="25" rx="7" fill="#3b457f"/>`;
 const buyer=(held)=>`<ellipse cx="0" cy="1" rx="17" ry="5" fill="#0f1334" opacity=".2"/>${limb('M-4-31v28','#3a3f52',7.5)}${limb('M4-31v28','#3a3f52',7.5)}<path d="M-9-55q9-6 17 0l1 26h-19z" fill="#2a9d86"/><path d="M-9-66q0 14 5 15h10q5-3 4-15z" fill="#3a2418"/><circle cx="-1" cy="-66" r="8.400" fill="#e0a67e"/><path d="M-9.600-66a9 9 0 0 1 18.500 0q-6-3-8-6-4 5-10.500 6z" fill="#3a2418"/>${held}`;
 const code=[['#ffb545',34],['#eef1fd',58],['#63e0b2',44],['#8aa4ff',66],['#eef1fd',38],['#63e0b2',52]];
-const webpage=`<g class="t"><g class="site"><rect x="-76" y="-322" width="152" height="104" rx="9" fill="#171c40"/><rect x="-73" y="-319" width="146" height="98" rx="7" fill="#fff"/><path d="M-73-305v-7a7 7 0 0 1 7-7h132a7 7 0 0 1 7 7v7z" fill="#e9edf9"/><circle cx="-65" cy="-312" r="2" fill="#9ba6d0"/><circle cx="-58" cy="-312" r="2" fill="#9ba6d0"/><circle cx="-51" cy="-312" r="2" fill="#9ba6d0"/><rect x="-40" y="-316" width="82" height="8" rx="4" fill="#fff"/><rect x="-73" y="-305" width="146" height="54" fill="url(#sky2)"/><circle cx="40" cy="-277" r="8" fill="#ffd9a0"/><path d="M0-251l27-25 27 25z" fill="#5b57ae"/><path d="M24-251l28-32 21 24v8z" fill="#343f92"/><text x="-65" y="-282" font-size="13" fill="#fff">Hello, world</text><path d="M-65-273h46" stroke="#fff" stroke-opacity=".8" stroke-width="2.4"/><rect x="-65" y="-267" width="26" height="9" rx="4.500" fill="#ffb545"/>${['#4169f5','#35b58a','#ffb545'].map((c,i)=>`<rect x="${-66+i*46}" y="-245" width="40" height="19" rx="3" fill="#eef1fd"/><rect x="${-63+i*46}" y="-242" width="9" height="9" rx="2" fill="${c}"/><path d="M${-50+i*46}-238h19M${-50+i*46}-233h12" stroke="#a7b0d8" stroke-width="2"/>`).join('')}</g></g>`;
+const webpage=`<g class="t"><g class="site"><rect x="-76" y="-322" width="152" height="104" rx="9" fill="#171c40"/><rect x="-73" y="-319" width="146" height="98" rx="7" fill="#fff"/><path d="M-73-305v-7a7 7 0 0 1 7-7h132a7 7 0 0 1 7 7v7z" fill="#e9edf9"/><circle cx="-65" cy="-312" r="2" fill="#9ba6d0"/><circle cx="-58" cy="-312" r="2" fill="#9ba6d0"/><circle cx="-51" cy="-312" r="2" fill="#9ba6d0"/><rect x="-40" y="-316" width="82" height="8" rx="4" fill="#fff"/><svg x="-73" y="-305" width="146" height="84" viewBox="0 0 1100 633" preserveAspectRatio="xMidYMin slice"><rect width="1100" height="633" fill="#c2c5bf"/><image class="read" href="shop.jpg" width="1100" height="1908"/></svg></g></g>`;
 const nodes=[
  {h:80,top:104,back:tile(80)+cube(-52,0,-22,104,6,70,'f-steel')+face([T(-44,6.5,2),T(44,6.5,2),T(44,6.5,36),T(-44,6.5,36)],'f-ink')+cube(-52,6,-30,104,70,6,'f-ink')+onLeft(-52,76,-24,code.map(([c,w],i)=>`<rect class="type" style="animation-delay:${i*.45}s" x="${9+[0,8,16,16,8,0][i]}" y="${10+i*9}" width="${w}" height="4.6" rx="2" fill="${c}"/>`).join(''))+cube(-66,0,-24,12,14,12,'f-yel')+`<g class="sitter" transform="translate(${T(6,0,62)}) scale(1.02)">${sitter}</g>`},
  {h:80,top:128,back:tile(80)+cube(-46,0,-42,92,66,84,'f-blue')+onLeft(-46,66,42,`<rect x="22" y="26" width="48" height="40" rx="3" fill="#0f1334"/>`+words('pack it','docker build','x="46" y="17" text-anchor="middle" fill="#fff" font-size="13.5"'))+cube(-50,66,-46,100,12,92,'f-ink')+`<g class="pist">${cube(-14,78,-14,28,18,28,'f-yel')}</g>`},
@@ -624,7 +599,7 @@ const measure=()=>{const f=s0.getBoundingClientRect(),i=s0.querySelector('.intro
 const draw=()=>{const S=spots[L];
   links=S.slice(1).map((b,i)=>{const a=S[i],u=(b[0]-a[0])/.866,v=(b[1]-a[1])/.5,al=(u+v)/2,mid=[a[0]+al*.866,a[1]+al*.5];return[a,mid,b]});
   const order=S.map((s,i)=>i).sort((a,b)=>S[a][1]-S[b][1]),at=i=>`transform="translate(${S[i]})"`;
-  svg.innerHTML=`<defs><linearGradient id="sky2" x2=".5" y2="1"><stop stop-color="#2c3a9c"/><stop offset=".6" stop-color="#8d6fc0"/><stop offset="1" stop-color="#ffb48a"/></linearGradient></defs><g id="cam"><g class="flip"><g class="wires">${links.map(l=>`<path class="wire" d="M${l.join('L')}"/><path class="flow" d="M${l.join('L')}"/>`).join('')}</g>${order.map(i=>`<g ${at(i)}>${nodes[i].back}</g>`).join('')}
+  svg.innerHTML=`<g id="cam"><g class="flip"><g class="wires">${links.map(l=>`<path class="wire" d="M${l.join('L')}"/><path class="flow" d="M${l.join('L')}"/>`).join('')}</g>${order.map(i=>`<g ${at(i)}>${nodes[i].back}</g>`).join('')}
   <g id="unit"><g class="p"><g class="who w1">${walker(smile(14,-34,.42))}</g><g class="who w2">${walker(parcel2(15,-33))}</g><g class="who w3">${rider}</g><g class="who w4">${walker('')}</g></g><g class="t">${cube(-25,0,-13,50,28,26,'f-app')}${onLeft(-25,28,13,'<path d="M5 3v22M11 3v22M39 3v22M45 3v22" stroke="#2745bd" stroke-width="2.5"/><rect x="14" y="6" width="22" height="16" fill="#fff"/><text x="25" y="18" font-size="10" text-anchor="middle" fill="#171c40">app</text>')}</g></g>
   <g ${at(2)}>${nodes[2].front}</g><g ${at(3)}>${webpage}</g>${S.map((s,i)=>`<a class="chip" href="#${ids[i]}" data-i="${i}" data-x="${s[0]}" data-y="${s[1]-nodes[i].top}"></a>`).join('')}</g></g>`;
   label();[...svg.querySelectorAll('.chip')].forEach((a,i)=>a.addEventListener('click',e=>{e.preventDefault();scrollTo({top:scrollY+mark(document.getElementById(ids[i]))-line(),behavior:calm?'auto':'smooth'})}))};
@@ -825,7 +800,7 @@ chair(.6,3.35,Math.PI,O);
 // the deployed website: one page, shown on the cloud and on every visitor's screen. k is how much of it has loaded
 const paintSite=(g,W,H,k,bar=true)=>{const rr=(x,y,w,h,r,c)=>{g.fillStyle=c;g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.fill()},F=(n,w=600)=>g.font=w+' '+n+'px "Funnel Display","Segoe UI",sans-serif';
   g.clearRect(0,0,W,H);g.save();rr(0,0,W,H,bar?34:0,'#fff');g.clip();g.textBaseline='middle';const top=bar?84:0;
-  if(bar){g.fillStyle='#e9edf9';g.fillRect(0,0,W,84);for(const i of[0,1,2]){g.fillStyle='#b3bddf';g.beginPath();g.arc(42+i*34,42,10,0,7);g.fill()}rr(170,18,W-340,48,24,'#fff');g.strokeStyle='#258a6a';g.lineWidth=5;g.beginPath();g.arc(208,38,8,Math.PI,0);g.stroke();g.fillStyle='#258a6a';g.fillRect(197,38,22,16);g.fillStyle='#4a5179';F(27,500);g.fillText('https://your-website',236,43);if(k<1){g.fillStyle='#4169f5';g.fillRect(0,80,W*k,6)}}
+  if(bar){g.fillStyle='#e9edf9';g.fillRect(0,0,W,84);for(const i of[0,1,2]){g.fillStyle='#b3bddf';g.beginPath();g.arc(42+i*34,42,10,0,7);g.fill()}rr(170,18,W-340,48,24,'#fff');g.strokeStyle='#258a6a';g.lineWidth=5;g.beginPath();g.arc(208,38,8,Math.PI,0);g.stroke();g.fillStyle='#258a6a';g.fillRect(197,38,22,16);g.fillStyle='#4a5179';F(27,500);g.fillText('https://oven-and-clay',236,43);if(k<1){g.fillStyle='#4169f5';g.fillRect(0,80,W*k,6)}}
   const h=H-top,on=k>.45,sky=g.createLinearGradient(0,top,W*.4,top+h*.66);if(on){sky.addColorStop(0,'#2c3a9c');sky.addColorStop(.6,'#8d6fc0');sky.addColorStop(1,'#ffb48a')}else{sky.addColorStop(0,'#eef1fd');sky.addColorStop(1,'#eef1fd')}
   g.fillStyle=sky;g.fillRect(0,top,W,h*.64);
   if(on){g.fillStyle='#ffd9a0';g.beginPath();g.arc(W*.77,top+h*.36,h*.13,0,7);g.fill();g.fillStyle='#5b57ae';g.beginPath();g.moveTo(W*.45,top+h*.64);g.lineTo(W*.66,top+h*.36);g.lineTo(W*.84,top+h*.64);g.fill();g.fillStyle='#343f92';g.beginPath();g.moveTo(W*.62,top+h*.64);g.lineTo(W*.86,top+h*.3);g.lineTo(W*1.1,top+h*.64);g.fill();
@@ -836,10 +811,16 @@ const paintSite=(g,W,H,k,bar=true)=>{const rr=(x,y,w,h,r,c)=>{g.fillStyle=c;g.be
 const siteC=document.createElement('canvas');siteC.width=1200;siteC.height=800;const siteG=siteC.getContext('2d'),siteT=new THREE.CanvasTexture(siteC);siteT.anisotropy=8;let siteK=-1;
 const loadSite=k=>{k=Math.round(k*20)/20;if(k===siteK)return;siteK=k;paintSite(siteG,1200,800,k);siteT.needsUpdate=true};loadSite(1);document.fonts?.load('600 40px "Funnel Display"').then(()=>{siteK=-1});
 const site=group(0,2.15,.75,cloud);site.rotation.set(-.14,.12,0);{const m=screen(4.8,3.2,siteT,0,0,.06,site);m.material.transparent=true;const q=new THREE.Shape(),a=2.46,b=1.66,c=.2;q.moveTo(-a+c,-b);q.lineTo(a-c,-b);q.quadraticCurveTo(a,-b,a,-b+c);q.lineTo(a,b-c);q.quadraticCurveTo(a,b,a-c,b);q.lineTo(-a+c,b);q.quadraticCurveTo(-a,b,-a,b-c);q.lineTo(-a,-b+c);q.quadraticCurveTo(-a,-b,-a+c,-b);const f=new THREE.ExtrudeGeometry(q,{depth:.1,bevelEnabled:false,curveSegments:8});add(f,M('ink'),0,0,-.05,site)}
+// a screenshot of a real page (shop.jpg) sits over the drawing; if the picture can't load, the drawing stays
+const VIEW=.344,pageM=new THREE.MeshBasicMaterial({transparent:true,opacity:0}),page=new THREE.Mesh(new THREE.PlaneGeometry(4.8,2.864),pageM);page.position.set(0,-.168,.075);page.visible=false;site.add(page);let pageOn=false;
+const scrollAt=t=>{const q=t%19,go=(a,b,x,y)=>x+(y-x)*ease(clamp((q-a)/(b-a)));return q<6?go(2.5,5,0,.4):q<12?go(8.5,11,.4,1):go(14.5,17.5,1,0)};
+const picture=(url,f)=>new THREE.TextureLoader().load(url,t=>{t.anisotropy=8;f(t)},undefined,()=>{});
+picture('shop.jpg',t=>{t.repeat.set(1,VIEW);t.offset.y=1-VIEW;pageM.map=t;pageM.needsUpdate=true;pageOn=true;users.forEach(u=>{if(u.w<u.h)return;const c=new THREE.Texture(t.image);c.needsUpdate=true;c.anisotropy=8;c.repeat.set(1,.394);c.offset.y=1-.394;u.scr.material.map=c;u.scr.material.needsUpdate=true})});
+picture('shop-m.jpg',t=>users.forEach(u=>{if(u.w<u.h){u.scr.material.map=t;u.scr.material.needsUpdate=true}}));
 // phones and browser windows: the visitors, all on the same page
 const ui=(w,h)=>tex(w*2,h*2,(g,W,H)=>{if(w>h){paintSite(g,W,H,1,false);return}g.fillStyle='#fff';g.fillRect(0,0,W,H);const q=g.createLinearGradient(0,0,W*.4,H*.6);q.addColorStop(0,'#2c3a9c');q.addColorStop(.6,'#8d6fc0');q.addColorStop(1,'#ffb48a');g.fillStyle=q;g.fillRect(0,0,W,H*.58);g.fillStyle='#ffd9a0';g.beginPath();g.arc(W*.7,H*.4,W*.13,0,7);g.fill();g.fillStyle='#343f92';g.beginPath();g.moveTo(W*.2,H*.58);g.lineTo(W*.7,H*.36);g.lineTo(W*1.2,H*.58);g.fill();g.fillStyle='#fff';g.font=`600 ${W*.145}px "Funnel Display","Segoe UI",sans-serif`;g.fillText('Hello, world',W*.08,H*.2);g.fillStyle='#ffb545';g.fillRect(W*.08,H*.26,W*.36,H*.05);for(const i of[0,1]){g.fillStyle='#eef1fd';g.fillRect(W*.08,H*(.64+i*.17),W*.84,H*.14);g.fillStyle=['#4169f5','#35b58a'][i];g.fillRect(W*.13,H*(.67+i*.17),W*.16,H*.08)}});
-const users=[[-.4,7.6,.75,1.45],[1.9,8.6,1.9,1.3],[4.2,7.7,.75,1.45],[6.1,8.5,.75,1.45],[8.4,7.5,1.9,1.3]].map(([x,z,w,h],i)=>{const g=group(x,0,z);g.rotation.y=.18-.06*i;box(w+.16,h+.16,.12,M('ink'),0,0,0,g);screen(w,h,ui(w*140|0,h*140|0),0,0,.07,g);
-  const cv=new THREE.QuadraticBezierCurve3(V(6.4,7.2,-2.4),V((x+7)/2,5.2,4.6),V(x,.5,z));const dots=[0,.5].map(o=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.09,8,6),bitM[i%2]);into.add(m);return{m,o}});return{g,x,z,i,cv,dots}});
+const users=[[-.4,7.6,.75,1.45],[1.9,8.6,1.9,1.3],[4.2,7.7,.75,1.45],[6.1,8.5,.75,1.45],[8.4,7.5,1.9,1.3]].map(([x,z,w,h],i)=>{const g=group(x,0,z);g.rotation.y=.18-.06*i;box(w+.16,h+.16,.12,M('ink'),0,0,0,g);const scr=screen(w,h,ui(w*140|0,h*140|0),0,0,.07,g);
+  const cv=new THREE.QuadraticBezierCurve3(V(6.4,7.2,-2.4),V((x+7)/2,5.2,4.6),V(x,.5,z));const dots=[0,.5].map(o=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.09,8,6),bitM[i%2]);into.add(m);return{m,o}});return{g,x,z,i,cv,dots,scr,w,h}});
 
 // alerts: small cards that float up beside the monitoring wall
 const note=(a,b,c)=>tex(560,176,(g,w,h)=>{g.fillStyle='#fff';g.beginPath();g.moveTo(34,0);g.arcTo(w,0,w,h,34);g.arcTo(w,h,0,h,34);g.arcTo(0,h,0,0,34);g.arcTo(0,0,w,0,34);g.fill();g.fillStyle=c;g.beginPath();g.arc(86,h/2,42,0,7);g.fill();g.strokeStyle='#fff';g.lineWidth=11;g.lineCap=g.lineJoin='round';g.beginPath();g.moveTo(67,90);g.lineTo(81,104);g.lineTo(107,74);g.stroke();g.textBaseline='middle';g.fillStyle='#171c40';g.font='600 48px "Funnel Display","Segoe UI",sans-serif';g.fillText(a,156,62);g.fillStyle='#4a5179';g.font='400 38px "Funnel Sans","Segoe UI",sans-serif';g.fillText(b,156,118)});
@@ -977,7 +958,7 @@ into=worldT;
 
 // camera at each stop: target, direction, radius that must fit
 const shotsP=[[V(0,2.3,.4),V(0,.42,1),10.9],[V(.05,1.45,6.1),V(-.1,.34,1),2.7],[V(0,1.5,5.5),V(.42,.62,1),2.6],[V(0,1.9,5.6),V(-.2,.36,1),3.35],[V(0,1.75,6.9),V(-.12,.26,1),3.2],[V(-.1,1.6,5.9),V(-.12,.3,1),3.1]];
-const shotsT=[[V(1.4,2.1,.6),V(.24,.5,1),15.8],[V(-9.1,1.4,-1.7),V(-.95,.42,.9),2.8],[V(-6.4,1.6,2.9),V(.3,.42,1),4.4],[V(.8,1.9,2.6),V(-.42,.42,1),4.9],[V(6.5,4.7,-1.6),V(.24,.2,1),6.9],[V(12.2,2.9,-1.6),V(-.5,.26,1),5.2]];
+const shotsT=[[V(1.4,2.1,.6),V(.24,.5,1),15.8],[V(-9.1,1.4,-1.7),V(-.95,.42,.9),2.8],[V(-6.4,1.6,2.9),V(.3,.42,1),4.4],[V(.8,1.9,2.6),V(-.42,.42,1),4.9],[V(6.5,4.75,-1.6),V(.24,.2,1),7.4],[V(12.2,2.9,-1.6),V(-.5,.26,1),5.2]];
 
 // day and night
 // the light follows the sky: warm and low, white and high, golden, then moonlight with lamps on
@@ -1015,7 +996,7 @@ const take=()=>{shows3d=true;FLAT.off();go.onclick=press3},giveBack=()=>{lost=tr
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();giveBack()});canvas.addEventListener('webglcontextrestored',()=>{lost=false});
 const press3=()=>{if(calm){status.textContent=say[mode].slice(-1)[0][1];return}start()};
 
-let near2=0,zoomed=1,lastDash=0;let px=0,py=0,mx=0,my=0;addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+let readFrom=0,near2=0,zoomed=1,lastDash=0;let px=0,py=0,mx=0,my=0;addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
 let s=where(),show=1,last=0,shown=true,yaw=0;
 new IntersectionObserver(e=>{shown=e[0].isIntersecting}).observe(stage);
 const tmp=V(0,0,0);
@@ -1034,7 +1015,7 @@ const frame=(t,dt)=>{
   const a=at(p),boxed=p>2.02,files=V(-9.2,1.32,-2.62),take=span(p,1.2,1.34),lay=span(p,1.77,1.86),C=.72;
   if(p<1.86){const h=inArms(YT,.85,.46);a.copy(p<1.77?mix(files,h,take):mix(h,V(-8,.52,2.7),lay));if(p<1.77)a.y+=.3*Math.sin(Math.PI*take)}
   const lift=span(p,3.5,3.57),set=span(p,3.7,3.8),padTop=V(8.1,.34,2.7);if(p>=3.48)a.copy(p<3.7?mix(V(3.9,.52,2.7).lerp(V(4.62,.52,2.7),span(p,3.46,3.5)),inArms(YT,.74,.62),lift):mix(inArms(YT,.74,.62),padTop,set));
-  const sent=span(p,3.76,3.82),born=span(p,3.82,3.89);site.visible=born>.01;site.scale.setScalar(Math.max(.01,born*(1+.08*Math.sin(born*Math.PI))));site.position.y=2.15-1.2*(1-born);loadSite(clamp((p-3.86)/.11));
+  const sent=span(p,3.76,3.82),born=span(p,3.82,3.89);site.visible=born>.01;site.scale.setScalar(Math.max(.01,born*(1+.08*Math.sin(born*Math.PI))));site.position.y=2.15-1.2*(1-born);loadSite(clamp((p-3.86)/.11));{const o=pageOn?clamp((p-3.92)/.05):0;page.visible=o>0;pageM.opacity=o;if(o<1)readFrom=t;if(o>0)pageM.map.offset.y=(1-VIEW)*(1-(calm?0:scrollAt(t-readFrom)))}
   parcel.visible=!boxed&&p>1.12;crate.visible=boxed&&sent<.99;const thing=boxed?crate:parcel;thing.position.copy(a);thing.rotation.y=p<1.86?(p<1.34?0:YT.g.rotation.y):p>3.55&&p<3.8?YT.g.rotation.y-Math.PI/2+Math.PI*0:0;
   parcel.scale.setScalar(.62*span(p,1.12,1.22)+.001);const pop=boxed?1+.2*Math.sin(clamp((p-2.02)/.12)*Math.PI):1;crate.scale.set(C*pop*(1-.45*sent),Math.max(.01,C*pop*(1-sent)),C*pop*(1-.45*sent));
   const seated=Math.max(1-span(p,1.34,1.41),span(p,4.7,4.78));let q=w.go?walking(w.d/PS*Math.PI/.72):standing(t);if(seated>0)q=blend(q,p<3?typing(t):typing(t,.6,.98),seated);
