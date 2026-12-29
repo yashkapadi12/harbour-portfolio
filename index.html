@@ -392,7 +392,8 @@ h2{font-size:clamp(40px,5.6vw,80px);letter-spacing:-.04em;line-height:1}
 .journey{position:relative;background:light-dark(#e3e9fb,#39438c)}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .world{position:absolute;left:0;top:0;aspect-ratio:1360/920;transform-origin:0 0;will-change:transform}
-.film{position:absolute;inset:0;transition:opacity .5s;-webkit-mask:linear-gradient(90deg,transparent var(--a,0%),#000 var(--b,6%),#000 95%,transparent),linear-gradient(transparent,#000 5%,#000 94%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent var(--a,0%),#000 var(--b,6%),#000 95%,transparent),linear-gradient(transparent,#000 5%,#000 94%,transparent);mask-composite:intersect}
+.ready .film{transition:opacity .5s}
+.film{position:absolute;inset:0;-webkit-mask:linear-gradient(90deg,transparent var(--a,0%),#000 var(--b,6%),#000 95%,transparent),linear-gradient(transparent,#000 5%,#000 94%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent var(--a,0%),#000 var(--b,6%),#000 95%,transparent),linear-gradient(transparent,#000 5%,#000 94%,transparent);mask-composite:intersect}
 @media(min-width:821px){.film[data-m=tech]{--a:6.5%;--b:12%}}
 [data-say=plain] .film[data-m=tech],[data-say=tech] .film[data-m=plain]{opacity:0}
 .film picture,.film img,.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
@@ -546,7 +547,7 @@ new ResizeObserver(()=>{size();draw();wake()}).observe(stage);document.fonts?.re
 addEventListener('scroll',wake,{passive:true});new IntersectionObserver(e=>{seen=e[0].isIntersecting;play();wake()}).observe(stage);
 new MutationObserver(()=>{play();wake()}).observe(document.body,{attributes:true,attributeFilter:['data-say']});
 for(const q of[dark,calm])q.addEventListener('change',()=>{play();wake()});
-const go=()=>{ready=true;play()};document.readyState==='complete'?go():addEventListener('load',go);
+const go=()=>{ready=true;stage.classList.add('ready');play()};document.readyState==='complete'?go():addEventListener('load',go);
 document.getElementById('cue').onclick=e=>{e.preventDefault();scrollTo({top:scrollY+mark(stops[1])-line(),behavior:calm.matches?'auto':'smooth'})};
 window.__story={set:v=>{s=v;draw()},where}}
 // ---------- progress line, current menu item ----------
