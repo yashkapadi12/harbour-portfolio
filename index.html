@@ -117,11 +117,17 @@ body.is3d #flat,body.is3d .in2,body:not(.is3d) .in3{display:none!important}body.
 }
 </style>
 <main>
+<section class="open" id="top2"><div>
+  <h1 aria-label="Yash Kapadi"><span aria-hidden="true">Yash</span> <span aria-hidden="true">Kapadi</span></h1>
+  <p><span class="p">I get apps from a developer’s laptop to your screen, and I keep them running once they’re there.</span><span class="t">DevOps engineer working with AWS, Terraform, Docker and Jenkins, with a background in software development.</span></p>
+  <a class="cue" href="#journey"><span class="p">See how I do it</span><span class="t">See the pipeline</span></a></div>
+  <div class="film" id="film" role="img" aria-label="A small 3D workshop. A developer writes code at a desk, apps ride a belt through a Docker build machine and three checks, and a robot arm loads them into cloud servers"><picture><source srcset="img/floor-dark.webp" media="(prefers-color-scheme:dark)"><img src="img/floor-light.webp" alt="" width="1360" height="920" fetchpriority="high"></picture></div>
+</section>
 <div class="journey" id="journey">
   <div class="stage away" id="stage"><svg id="flat" role="img" aria-label="Diagram of an app’s journey: code on a laptop, a build machine, three checks, cloud servers and a monitoring screen"></svg><canvas id="c" role="img" aria-label="An animated 3D model of an app’s journey. In plain words it is a turntable with a giant phone and a small smiling app; in tech words it is a DevOps pipeline"></canvas></div>
   <div class="story">
     <section class="hero" data-stop="0"><div>
-      <div class="intro"><h1 id="name" aria-label="Yash Kapadi"><span aria-hidden="true">Yash</span> <span aria-hidden="true">Kapadi</span></h1><p><span class="p">I get apps from a developer’s laptop to your screen, and I keep them running once they’re there.</span><span class="t">DevOps engineer working with AWS, Terraform, Docker and Jenkins, with a background in software development.</span></p></div>
+      <div class="intro"><h2><span class="p">Follow one app from my desk to your door</span><span class="t">Follow one release from commit to cloud</span></h2></div>
       <div class="act"><p id="status" aria-live="polite"></p><button class="go" id="go"><span class="p">Follow an app</span><span class="t">Deploy an app</span></button></div>
     </div></section>
 
@@ -208,7 +214,7 @@ body.is3d #flat,body.is3d .in2,body:not(.is3d) .in3{display:none!important}body.
 @media(prefers-reduced-motion:reduce){.job{position:static}.gap{height:24px}.job+.tail{height:0}.card{transform:none!important;opacity:1!important}}
 </style>
 <section class="band" id="work"><div class="wrap">
-  <div class="side"><h2>Where I’ve worked</h2><div class="scene3"><div class="rack3" id="rack3"></div></div></div>
+  <div class="side"><h2>Where I’ve worked</h2><img class="me" src="img/desk.webp" alt="" loading="lazy" width="700" height="560"><div class="scene3"><div class="rack3" id="rack3"></div></div></div>
   <div id="jobs"></div>
 </div></section>
 
@@ -242,17 +248,17 @@ a.proof{min-height:44px;padding-bottom:4px}a.proof span{text-decoration:underlin
   <h2>Projects you can open</h2>
   <p class="lead"><span class="p">Small demo projects. All the code is public, so you can check it yourself.</span><span class="t">Demo projects with public code. Each description below matches what is in the repository.</span></p>
   <div class="projs"><article class="proj">
-      <div class="art"><ol class="flowline"><li style="--n:0"><span class="p">Test</span><span class="t">pytest</span></li><li style="--n:1"><span class="p">Pack</span><span class="t">docker build</span></li><li style="--n:2"><span class="p">Scan</span><span class="t">Trivy scan</span></li><li style="--n:3"><span class="p">Keep</span><span class="t">Artifact</span></li></ol></div>
+      <div class="art"><img src="img/p1.webp" alt="" loading="lazy" width="900" height="500"></div>
       <h3>One-click release pipeline</h3><p><span class="p">Every change is tested, packed and scanned for security holes on its own. If the scan finds a serious problem, the release stops.</span><span class="t">GitHub Actions workflow for a small Flask API: pytest, a Docker build, then a Trivy scan that fails on high or critical findings. The image runs as a non-root user and is kept as a build artifact for seven days.</span></p>
       <p class="tools"><span>GitHub Actions</span><span>Docker</span><span>Trivy</span><span>Python</span></p>
       <a class="proof" href="https://github.com/yashkapadi12/one-click-release-pipeline/actions/runs/52239798621"><b class="ok"></b><span>CI run passed, 28 December 2026</span></a>
       <a class="code" href="https://github.com/yashkapadi12/one-click-release-pipeline">View the code<span class="vh">, One-click release pipeline</span></a></article><article class="proj">
-      <div class="art"><div class="vpc"><span>VPC</span><i class="pub"><span class="p">Open</span><span class="t">Public A</span></i><i class="pub"><span class="p">Open</span><span class="t">Public B</span></i><i><span class="p">Closed</span><span class="t">Private A</span></i><i><span class="p">Closed</span><span class="t">Private B</span></i></div></div>
+      <div class="art"><img src="img/p2.webp" alt="" loading="lazy" width="900" height="500"></div>
       <h3>Terraform network on AWS</h3><p><span class="p">A written plan that sets up a private network on Amazon’s cloud, with a public side and a closed side. The plan is checked each time it changes.</span><span class="t">Reusable network module wired into a dev environment: a VPC, two public and two private subnets across availability zones, an internet gateway and public routing. CI runs fmt and validate on every push.</span></p>
       <p class="tools"><span>Terraform</span><span>AWS VPC</span><span>GitHub Actions</span></p>
       <a class="proof" href="https://github.com/yashkapadi12/terraform-iac-platform/actions/runs/40284996439"><b class="ok"></b><span>CI run passed, 26 October 2026</span></a>
       <a class="code" href="https://github.com/yashkapadi12/terraform-iac-platform">View the code<span class="vh">, Terraform network on AWS</span></a></article><article class="proj">
-      <div class="art"><svg class="graph" viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><path class="g" d="M0 30H300M0 60H300M0 90H300"/><path class="lim" d="M0 34H300"/><path class="ln" d="M0 71.9L6 60.6L12 57.1L18 59.9L24 65.3L30 69.2L36 70.2L42 69.5L48 70.5L54 76.4L60 88.0L66 102.4L72 114.6L78 119.3L84 114.1L90 100.4L96 82.8L102 67.4L108 58.7L114 57.6L120 61.7L126 66.9L132 69.8L138 69.9L144 69.3L150 71.7L156 79.7L162 92.7L168 107.0L174 117.2L180 118.7L186 110.3L192 94.6L198 77.2L204 63.7L210 57.6L216 58.7L222 63.6L228 68.2L234 70.1L240 69.5L246 69.5L252 73.6L258 83.5L264 97.5L270 111.1L276 118.8L282 117.0L288 105.7L294 88.8L300 72.1L306 60.9L312 57.4L318 60.2L324 65.4L330 69.2L336 69.9L342 69.1L348 70.2L354 76.2L360 87.9L366 102.4L372 114.6L378 119.4L384 114.2L390 100.4L396 82.9L402 67.6L408 59.0L414 57.9L420 61.9L426 66.9L432 69.7L438 69.6L444 69.0L450 71.4L456 79.5L462 92.6L468 107.0L474 117.3L480 118.8L486 110.4L492 94.7L498 77.3L504 64.0L510 57.9L516 58.9L522 63.7L528 68.2L534 69.9L540 69.2L546 69.2L552 73.3L558 83.3L564 97.5L570 111.2L576 118.9L582 117.1L588 105.8L594 88.9L600 72.3"/></svg></div>
+      <div class="art"><img src="img/p3.webp" alt="" loading="lazy" width="900" height="500"></div>
       <h3>Monitoring stack</h3><p><span class="p">One command starts a small app with a live dashboard and a warning rule, so trouble shows up on a screen first.</span><span class="t">Docker Compose stack: a Flask app that exposes metrics, Prometheus scraping it every 15 seconds with an alert rule on request rate, and Grafana with its data source and dashboard provisioned from files.</span></p>
       <p class="tools"><span>Prometheus</span><span>Grafana</span><span>Docker Compose</span><span>Python</span></p>
       <p class="proof"><b></b>Runs on your own machine with Docker Compose</p>
@@ -315,7 +321,7 @@ a.proof{min-height:44px;padding-bottom:4px}a.proof span{text-decoration:underlin
 <section class="band" id="services"><div class="wrap">
   <h2>Freelance services</h2>
   <p class="lead"><span class="p">Five things I can do for your app or website.</span><span class="t">Development and DevOps work I take on for teams and founders.</span></p>
-  <ul class="svcs"><li><h3>Website development</h3><p><span class="p">I build your website or web app, from the screens people click on to the part that works behind them, and then put it online.</span><span class="t">ReactJS front ends with Java and Spring REST APIs, packed in Docker and deployed through an automated pipeline.</span></p></li><li><h3>Cloud setup</h3><p><span class="p">I set up the servers, network, database and access rules your app needs on Amazon’s cloud, all from a written plan you keep.</span><span class="t">AWS infrastructure in Terraform: VPC, EC2, RDS, IAM, Route53 and security groups, in reusable modules with remote state.</span></p></li><li><h3>Automatic releases</h3><p><span class="p">I replace hand-made updates with a line of checks, so each new version is built, tested and put live the same way.</span><span class="t">Jenkins or GitHub Actions pipelines for build, test and deployment, or repairs to the pipeline you already have.</span></p></li><li><h3>Packing your app</h3><p><span class="p">I pack your app with everything it needs, so it stops breaking when it moves to another computer.</span><span class="t">Dockerfiles and images that keep development, staging and production the same.</span></p></li><li><h3>Server care</h3><p><span class="p">I watch your servers, sort out what goes wrong, and set up backups and warnings that run without anyone remembering them.</span><span class="t">Linux and EC2 upkeep: health checks, log rotation and backups in Bash, with alerts routed through n8n.</span></p></li></ul>
+  <ul class="svcs"><li><img src="img/s1.webp" alt="" loading="lazy" width="460" height="400"><h3>Website development</h3><p><span class="p">I build your website or web app, from the screens people click on to the part that works behind them, and then put it online.</span><span class="t">ReactJS front ends with Java and Spring REST APIs, packed in Docker and deployed through an automated pipeline.</span></p></li><li><img src="img/s2.webp" alt="" loading="lazy" width="460" height="400"><h3>Cloud setup</h3><p><span class="p">I set up the servers, network, database and access rules your app needs on Amazon’s cloud, all from a written plan you keep.</span><span class="t">AWS infrastructure in Terraform: VPC, EC2, RDS, IAM, Route53 and security groups, in reusable modules with remote state.</span></p></li><li><img src="img/s3.webp" alt="" loading="lazy" width="460" height="400"><h3>Automatic releases</h3><p><span class="p">I replace hand-made updates with a line of checks, so each new version is built, tested and put live the same way.</span><span class="t">Jenkins or GitHub Actions pipelines for build, test and deployment, or repairs to the pipeline you already have.</span></p></li><li><img src="img/s4.webp" alt="" loading="lazy" width="460" height="400"><h3>Packing your app</h3><p><span class="p">I pack your app with everything it needs, so it stops breaking when it moves to another computer.</span><span class="t">Dockerfiles and images that keep development, staging and production the same.</span></p></li><li><img src="img/s5.webp" alt="" loading="lazy" width="460" height="400"><h3>Server care</h3><p><span class="p">I watch your servers, sort out what goes wrong, and set up backups and warnings that run without anyone remembering them.</span><span class="t">Linux and EC2 upkeep: health checks, log rotation and backups in Bash, with alerts routed through n8n.</span></p></li></ul>
   <div class="how"><div><b>Tell me what you have</b>An email with a few lines about your app is enough.</div><div><b>Agree the plan</b>We settle the scope and the price in writing before I start.</div><div><b>Keep everything</b>The code and the notes are yours at the end.</div><a href="mailto:yashkapadi74909@outlook.com?subject=Freelance%20project">Email me</a></div>
 </div></section>
 
@@ -422,10 +428,71 @@ h2{font-size:clamp(40px,5.6vw,80px);letter-spacing:-.04em;line-height:1}
  .story>#watch{padding-bottom:64px}
 }
 </style>
+<style>
+/* ---------- the 3D set: one little world of pictures through the whole page ---------- */
+.open{position:relative;background:light-dark(#e3e9fb,#39438c);min-height:100vh;min-height:100svh;overflow:hidden;display:grid;align-items:center;padding:92px max(5vw,16px) 84px}
+.open>div:first-child{width:100%;max-width:1580px;margin:auto;position:relative;z-index:1}
+.open h1{font-weight:500;font-size:clamp(64px,8.2vw,128px);letter-spacing:-.06em;line-height:.84;margin:0 0 26px;color:var(--ink)}.open h1 span{display:block}
+.open p{font-size:clamp(18px,1.5vw,22px);line-height:1.45;margin:0 0 30px;width:min(31vw,430px);color:var(--ink)}
+.open .cue{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border-radius:99px;background:light-dark(#171c40,#fff);color:light-dark(#fff,#171c40);font-weight:600;font-size:18px;text-decoration:none;transition:background-color .2s}
+@media(hover:hover){.open .cue:hover{background:light-dark(#3557e0,#ffdcb0)}}
+.film{position:absolute;right:max(-3vw,calc(50% - 860px));top:50%;width:min(74vw,1300px,136vh);aspect-ratio:1360/920;transform:translateY(-49%);-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 95%,transparent),linear-gradient(transparent,#000 5%,#000 90%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 9%,#000 95%,transparent),linear-gradient(transparent,#000 5%,#000 90%,transparent);mask-composite:intersect}
+.film>*,.film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.journey{border-radius:clamp(26px,4vw,56px) clamp(26px,4vw,56px) 0 0;margin-top:-48px;overflow:clip;z-index:2}
+.hero .intro h2{font-size:clamp(40px,4.6vw,72px);letter-spacing:-.045em;line-height:.96;margin:0 0 18px}
+/* work */
+.side{max-height:none;gap:clamp(8px,2vh,22px)}
+.me{flex:1;min-height:0;width:100%;object-fit:contain;object-position:0 50%;display:block}
+.scene3{flex:none;display:block;perspective:none;min-height:0}
+.rack3{width:100%;height:auto;transform:none!important}.rack3 .slab,.rack3 .cu>i:not(.f){display:none}
+.unit,.unit:nth-child(n){position:static;height:auto;transform:none!important;border-top:1px solid var(--hair)}
+.unit>.f,.unit.on>.f{position:static;margin:0;width:100%;height:auto;min-height:46px;transform:none;background:none;border:0;padding:0;color:var(--soft);transition:color .25s}
+.unit b{font-size:17px;display:flex;justify-content:space-between;align-items:baseline;gap:14px;overflow:visible}.unit small{font-size:15px;opacity:1}
+.unit em{order:-1;width:0;height:10px;background:#3557e0;transition:width .3s,margin .3s;margin-right:-12px}
+.unit.on>.f{color:var(--ink)}.unit.on em{width:10px;margin-right:0;background:light-dark(#3557e0,#ffb545);box-shadow:none}
+@media(hover:hover){.unit:hover>.f{color:var(--ink)}}
+/* projects */
+.projs{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.proj{background:var(--ground);border-radius:34px;padding:clamp(18px,2vw,30px);overflow:hidden}
+.proj:nth-child(n) .art{background:#dfe6fc;height:auto;aspect-ratio:16/9;padding:clamp(14px,2vw,30px);display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);border-radius:24px}
+.proj:nth-child(2) .art{background:#ffe5d0}.proj:nth-child(3) .art{background:#dbf2e9}
+.art img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+@media(hover:hover){.proj:hover .art img{transform:scale(1.045)}}
+.proj>*:not(.art){margin-inline:0}.proj .tools{margin:18px 0 0}.proj .tools span{background:var(--sheet)}
+.code{background:light-dark(#171c40,#fff);color:light-dark(#fff,#171c40)}@media(hover:hover){.code:hover{background:#3557e0;color:#fff}}
+@media(min-width:901px){.proj:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 clamp(24px,3.4vw,54px);grid-template-rows:1fr auto auto auto auto 1fr}
+.proj:first-child .art{grid-row:1/-1;aspect-ratio:auto;min-height:440px}.proj:first-child>*:not(.art){grid-column:2}.proj:first-child h3{align-self:end;font-size:clamp(34px,3.6vw,56px);margin-top:0}.proj:first-child .code{align-self:start}}
+@media(max-width:900px){.projs{grid-template-columns:minmax(0,1fr)}.proj{border-radius:28px}}
+/* services */
+.svcs{border:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.svcs li,.svcs li:nth-child(n){grid-column:span 2;display:flex;flex-direction:column;align-items:stretch;gap:10px;border:0;border-radius:34px;padding:clamp(20px,2.2vw,32px);background:var(--c)}
+.svcs li:nth-child(-n+2){grid-column:span 3}
+.svcs li:nth-child(1){--c:light-dark(#dfe6fc,#33408a)}.svcs li:nth-child(2){--c:light-dark(#ffe5d0,#704b5f)}.svcs li:nth-child(3){--c:light-dark(#dbf2e9,#2c5f62)}.svcs li:nth-child(4){--c:light-dark(#e9e2fc,#51438c)}.svcs li:nth-child(5){--c:light-dark(#fdedc2,#5f5a3f)}
+@media(hover:hover){.svcs li:hover{background:var(--c);color:inherit}.svcs li:hover img{transform:translateY(-8px)}}
+.svcs img{height:clamp(190px,19vw,270px);width:100%;object-fit:contain;transition:transform .5s cubic-bezier(.2,.8,.2,1);margin-bottom:10px}
+.svcs h3{font-size:clamp(28px,2.6vw,40px);letter-spacing:-.035em}.svcs p{margin:0;max-width:34em}
+.how{margin-top:16px;border-radius:34px;background:var(--ground)}
+@media(max-width:900px){.svcs li:nth-child(n){grid-column:1/-1;border-radius:28px}.svcs img{height:210px}}
+/* contact */
+#contact{padding-top:96px}#contact .wrap{margin-block:auto}.hello{margin-bottom:26px}
+.hello{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center;gap:12px 32px;text-align:left}
+#contact .hello h2{text-align:left;margin:0 0 26px;font-size:clamp(48px,7vw,112px);line-height:.92}#contact .mail{margin:0 0 26px;display:table;font-size:clamp(20px,2.1vw,30px)}
+.hello img{width:100%;height:auto;display:block}
+#copy{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;min-height:56px;padding:0 30px;border-radius:99px;background:light-dark(#171c40,#fff);color:light-dark(#fff,#171c40);font:600 18px/1 "Funnel Sans","Segoe UI",sans-serif;transition:background-color .2s}#copy::before{display:none}#copy:active{transform:none}
+@media(hover:hover){#copy:hover{background:#3557e0;color:#fff}}#copy:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+@media(max-width:900px){.me{flex:none;height:auto;max-height:340px;margin-bottom:6px}.scene3{margin-bottom:28px;height:auto}.unit>.f{min-height:44px}}
+@media(max-width:820px){
+ .open{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;gap:0;padding:76px 16px 74px;min-height:100svh}
+ .film{position:relative;order:-1;inset:auto;transform:none;width:136vw;margin:auto 0 auto calc(-18vw - 16px)}
+ .open>div:first-child{margin:0}.open h1{font-size:min(17vw,96px);margin-bottom:14px}.open h1 span{display:inline}.open p{width:auto;font-size:18px;margin-bottom:20px}.open .cue{display:flex;justify-content:center}
+ .hello{grid-template-columns:minmax(0,1fr)}.hello img{max-width:340px;margin:0 auto;order:-1}.hero .intro h2{font-size:32px;margin-bottom:8px}
+}
+#journey{scroll-margin-top:-64px}
+</style>
 <section class="band" id="contact"><div class="wrap">
-  <h2>Got something to deploy?</h2>
+  <div class="hello"><div><h2>Got something to deploy?</h2>
   <a class="mail" href="mailto:yashkapadi74909@outlook.com">yashkapadi74909@outlook.com</a>
-  <div class="kbwrap"><div class="kb" id="kb"><div aria-hidden="true"><span class="key">D</span><span class="key">E</span><span class="key">P</span><span class="key">L</span><span class="key">O</span><span class="key">Y</span></div><button id="copy">Copy email</button></div></div>
+  <button id="copy">Copy email</button></div><img src="img/wave.webp" alt="" loading="lazy" width="680" height="560"></div>
   <div class="ways">
     <a href="https://www.linkedin.com/in/yashkapadi6/"><span>LinkedIn</span><b>linkedin.com/in/yashkapadi6</b></a>
     <a href="https://github.com/yashkapadi12"><span>GitHub</span><b>github.com/yashkapadi12</b></a>
@@ -487,11 +554,16 @@ document.getElementById('yard').innerHTML=yard.map(([h,b],i)=>`<article class="a
 // pointing at a tool lights it up in the picture, and the other way round
 {const sec=document.getElementById('yard'),mark=c=>sec.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('up',x.dataset.c===c));
 sec.addEventListener('pointerover',e=>mark(e.target.closest?.('[data-c]')?.dataset.c));sec.addEventListener('pointerleave',()=>mark())}
-// ---------- progress line, current menu item, contact keyboard ----------
-{const bar=document.getElementById('bar'),links=[...document.querySelectorAll('.top nav a')],kb=document.getElementById('kb'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let busy=false;
+// ---------- the opening film: a picture first, then a short loop once the page is ready ----------
+{const box=document.getElementById('film'),dark=matchMedia('(prefers-color-scheme:dark)'),calm=matchMedia('(prefers-reduced-motion:reduce)');let v=null,on=true;
+const load=()=>{v?.remove();v=null;if(calm.matches||navigator.connection?.saveData)return;v=document.createElement('video');Object.assign(v,{muted:true,loop:true,playsInline:true,preload:'auto',src:`img/floor-${dark.matches?'dark':'light'}.mp4`});v.style.opacity=0;v.onplaying=()=>{if(v)v.style.opacity=1};v.onerror=()=>{v?.remove();v=null};box.append(v);if(on)v.play().catch(()=>{})};
+new IntersectionObserver(e=>{on=e[0].isIntersecting;if(v)on?v.play().catch(()=>{}):v.pause()}).observe(box);dark.addEventListener('change',load);calm.addEventListener('change',load);
+document.readyState==='complete'?load():addEventListener('load',load)}
+// ---------- progress line, current menu item ----------
+{const bar=document.getElementById('bar'),links=[...document.querySelectorAll('.top nav a')];let busy=false;
 const upd=()=>{busy=false;bar.style.transform=`scaleX(${scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)})`;
   links.forEach(a=>{const b=document.querySelector(a.getAttribute('href')).getBoundingClientRect();b.top<innerHeight*.5&&b.bottom>innerHeight*.5?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});
-  const t=kb.getBoundingClientRect(),k=still?1:Math.min(1,Math.max(0,(innerHeight-t.top)/(t.height+innerHeight*.18)));kb.style.setProperty('--tilt',(62-22*k).toFixed(1)+'deg');[...kb.querySelectorAll('.key')].forEach((x,i)=>x.classList.toggle('hit',k>.25+i*.12))};
+};
 addEventListener('scroll',()=>{if(!busy){busy=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd()}
 // ---------- 3D scroll through the jobs ----------
 let jobScroll=null;
@@ -540,6 +612,8 @@ cp.onclick=async()=>{try{await navigator.clipboard.writeText('yashkapadi74909@ou
 
 <script>
 // ---------- the sky: one working day, from sunrise at stop 1 to dusk at stop 5 ----------
+// runs f once, when the visitor reaches the story
+const onArrive=f=>new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();setTimeout(f,500)}},{threshold:.6}).observe(document.querySelector('.story>.hero'));
 const SKY=(()=>{const el=document.getElementById('stage'),root=document.documentElement,mq=matchMedia('(prefers-color-scheme:dark)');
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k),css=c=>`rgb(${c.map(v=>Math.round(v)).join()})`;
 //        top        bottom     glow       glow height, glow strength, stars
@@ -644,7 +718,7 @@ const paint=(dt,t)=>{
 };
 const loop=ms=>{if(!on)return;const t=ms/1000,dt=Math.min(.05,t-last);last=t;if(stage.getBoundingClientRect().bottom>0)paint(dt,t);requestAnimationFrame(loop)};
 return{forced:/[?&]view=2d\b/.test(location.search),
-  on(){if(on)return;on=true;document.body.classList.remove('is3d');go.onclick=press;run=null;go.disabled=false;s=where();W=0;paint(0,2);if(!window.__still){requestAnimationFrame(loop);if(!calm)setTimeout(()=>{if(on&&s<.3&&run===null)start()},1800)}},
+  on(){if(on)return;on=true;document.body.classList.remove('is3d');go.onclick=press;run=null;go.disabled=false;s=where();W=0;paint(0,2);if(!window.__still){requestAnimationFrame(loop);if(!calm)onArrive(()=>{if(on&&s<.3&&run===null)start()})}},
   refit(){W=0},
   off(){on=false;run=null;go.disabled=false;status.textContent='';document.body.classList.add('is3d')},
   test:{paint,set:v=>{s=v},run:v=>{run=v},on:()=>on}};
@@ -1061,7 +1135,7 @@ const frame=(t,dt)=>{
 };
 const loop=ms=>{const t=ms/1000,dt=Math.min(.05,t-last);last=t;if(shown&&!lost)try{frame(calm?2.2:t,dt)}catch(e){console.warn('3D view stopped, showing the diagram.',e);giveBack()}requestAnimationFrame(loop)};
 window.__model={line,mark,frame,set:v=>{s=v},run:v=>{run=v}};
-if(!window.__still){requestAnimationFrame(loop);if(!calm)setTimeout(()=>{if(s<.3&&run===null)start()},1800)}
+if(!window.__still){requestAnimationFrame(loop);if(!calm)onArrive(()=>{if(s<.3&&run===null)start()})}
 }catch(e){console.warn('3D view unavailable, showing the diagram.',e);FLAT.on()}
 }
 </script>
